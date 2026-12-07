@@ -10,7 +10,7 @@ let origem='direto';
 /* ---------- reduzir movimento (interruptor do rodapé) ---------- */
 const btnCalmo=$('#reduzir');
 function aplicaCalmo(){body.classList.toggle('calmo',calmo);btnCalmo.setAttribute('aria-pressed',calmo);btnCalmo.textContent=calmo?'Ligar movimento':'Reduzir movimento'}
-btnCalmo.addEventListener('click',()=>{calmo=!calmo;localStorage.setItem('hm-calmo',calmo?'1':'0');aplicaCalmo();const v=$('#hero-video');calmo?v.pause():v.play().catch(()=>{})});
+btnCalmo.addEventListener('click',()=>{calmo=!calmo;localStorage.setItem('hm-calmo',calmo?'1':'0');aplicaCalmo();location.reload()});
 aplicaCalmo();
 
 /* ---------- CTA: origem e evento ---------- */
@@ -21,14 +21,24 @@ let logoTxt='';
 const logoPronto=fetch('img/logo-hm.svg').then(r=>r.text()).then(t=>{logoTxt=t.replace(/#1E1E1E/g,'#ffffff')});
 function fazLogo(el){el.innerHTML=logoTxt;return el.querySelector('svg')}
 
-/* ---------- vídeo do hero ---------- */
-const video=$('#hero-video');
+/* ---------- hero: o terreno limpa-se com o scroll (o scroll comanda o vídeo, para a frente e para trás) ---------- */
+const NF=1000,heroEl=$('#inicio'),hT=$('#hero-tela'),capa=$('.hero-capa');
+const vTipo=matchMedia('(max-aspect-ratio:1/1)').matches?'tlm':'pc';
+let fQuer=0,tAtual=0,fLigado=false;
+if(calmo){capa.src=`media/limpeza/${vTipo}-fim.webp`;const s=capa.parentElement.querySelector('source');if(s)s.srcset='media/limpeza/tlm-fim.webp'}
+function desenhaF(){}
+function anda(){
+  // aproxima-se do ponto pedido pelo scroll com suavidade (sem saltos quando o scroll é brusco)
+  const d=hT.duration;
+  if(d&&hT.readyState>=2){const alvo=fQuer/(NF-1)*(d-.05);tAtual+=(alvo-tAtual)*.18;
+    if(Math.abs(hT.currentTime-tAtual)>.012&&!hT.seeking)hT.currentTime=tAtual}
+  requestAnimationFrame(anda);
+}
 function ligaVideo(){
-  if(video.dataset.ok)return;video.dataset.ok=1;
-  const src=innerWidth<820||innerHeight>innerWidth?'media/hero-tlm.mp4':(innerWidth*(devicePixelRatio||1)>=2000?'media/hero-1440.mp4':'media/hero-1080.mp4');
-  video.src=src;video.load();
-  video.addEventListener('playing',()=>video.classList.add('toca'),{once:true});
-  if(!calmo)video.play().catch(()=>{const f=()=>{video.play().catch(()=>{});removeEventListener('touchstart',f)};addEventListener('touchstart',f,{once:true,passive:true})});
+  if(fLigado||calmo)return;fLigado=true;
+  hT.src=`media/limpeza-${vTipo}.mp4`;hT.preload='auto';hT.load();
+  hT.play().then(()=>hT.pause()).catch(()=>{}); // o Safari do iPhone só deixa procurar no vídeo depois de um play
+  hT.addEventListener('loadeddata',()=>{hT.pause();hT.classList.add('pronta');requestAnimationFrame(anda)},{once:true});
 }
 
 /* ---------- abertura: o logótipo forma-se e voa para o topo ---------- */
@@ -49,7 +59,7 @@ async function abrir(rapido){
   const a=palco.getBoundingClientRect(),b=lugar.getBoundingClientRect();
   const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),s=b.width/a.width;
   const voo=palco.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${s})`}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
-  setTimeout(()=>body.classList.add('aberto'),350);
+  setTimeout(()=>{body.classList.add('aberto');noScroll()},350);
   await voo.finished;
   fazLogo(lugar);palco.innerHTML='';palco.getAnimations().forEach(x=>x.cancel());
   body.classList.remove('a-abrir');
@@ -142,7 +152,13 @@ const moldura=$('.hero-moldura'),sub=$('.subida'),subFoto=$('.subida-foto'),subP
 const altImg=$('.altura-foto img'),altura=$('.altura'),fixo=$('#fixo'),pedido=$('#pedido');
 function noScroll(){
   const y=scrollY,vh=innerHeight;
-  if(!calmo){const k=Math.min(1,y/vh);moldura.style.transform=`scale(${1-k*.12})`;moldura.style.clipPath=`inset(${k*4}% ${k*4}% ${k*4}% ${k*4}% round ${k*14}px)`}
+  if(!calmo){
+    const rh=heroEl.getBoundingClientRect(),kh=Math.max(0,Math.min(1,-rh.top/(rh.height-vh)));
+    const kv=Math.max(0,Math.min(1,(kh-.04)/.76));fQuer=Math.round((kv<.5?2*kv*kv:1-Math.pow(-2*kv+2,2)/2)*(NF-1));desenhaF();
+    $('.f1').classList.toggle('ve',aberto&&kh<.26);$('.f2').classList.toggle('ve',kh>.34&&kh<.7);
+    heroEl.classList.toggle('fim',kh>.78);heroEl.classList.toggle('andou',kh>.02);
+    $('.hero-barra').style.setProperty('--k',kh.toFixed(3));
+    const k=Math.max(0,Math.min(1,-rh.bottom/vh+1));moldura.style.transform=`scale(${1-k*.12})`;moldura.style.clipPath=`inset(${k*4}% ${k*4}% ${k*4}% ${k*4}% round ${k*14}px)`}
   // subida: do chão ao arborista lá em cima
   const r=sub.getBoundingClientRect(),k=Math.max(0,Math.min(1,-r.top/(r.height-vh)));
   const fh=subFoto.offsetHeight,fw=subFoto.offsetWidth;
@@ -156,8 +172,9 @@ function noScroll(){
   const ip=Math.min(subPassos.length-1,Math.floor(k*subPassos.length*1.02));
   subPassos.forEach((li,i)=>li.classList.toggle('ve',i===ip&&k>0.02));
   const ra=altura.getBoundingClientRect();if(ra.top<vh&&ra.bottom>0&&!calmo)altImg.style.transform=`translateY(${(ra.top/vh)*-8}%) scale(1.08)`;
-  $('#topo').classList.toggle('cheio',y>vh*.85);
-  const rp=pedido.getBoundingClientRect();fixo.classList.toggle('ve',aberto&&y>vh*.5&&!(rp.top<vh*.7&&rp.bottom>0));
+  const fimHero=heroEl.offsetHeight-vh;
+  $('#topo').classList.toggle('cheio',y>fimHero+vh*.6);
+  const rp=pedido.getBoundingClientRect();fixo.classList.toggle('ve',aberto&&y>fimHero+vh*.3&&!(rp.top<vh*.7&&rp.bottom>0));
 }
 addEventListener('scroll',noScroll,{passive:true});addEventListener('resize',noScroll);subFoto.addEventListener('load',noScroll);noScroll();
 

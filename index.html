@@ -58,12 +58,21 @@
 <main id="conteudo">
   <section id="inicio" class="hero">
     <div class="hero-moldura">
-      <video id="hero-video" muted playsinline loop preload="none" poster="media/hero-1080.jpg" aria-label="Uma trituradora florestal laranja a desfazer mato seco ao pôr do sol, com lascas a voar"></video>
-      <img class="hero-capa" src="media/hero-1080.jpg" srcset="media/hero-tlm.jpg 720w, media/hero-1080.jpg 1920w" sizes="100vw" alt="Trituradora florestal laranja a desfazer mato seco ao pôr do sol" fetchpriority="high">
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="media/limpeza/tlm-ini.webp"><img class="hero-capa" src="media/limpeza/pc-ini.webp" alt="Casa de campo vista do ar, com o terreno à volta tomado pelo mato" fetchpriority="high"></picture>
+      <video id="hero-tela" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="hero-sombra"></div>
       <div id="logo-palco"></div>
-      <h1 class="hero-titulo"><span class="linha"><span>O seu terreno</span></span><span class="linha laranja"><span>em paz.</span></span></h1>
-      <p class="hero-baixo">Limpeza de terrenos, abate e poda de árvores · Alcoentre</p>
+      <div class="hero-fases" aria-hidden="true">
+        <p class="fase f1"><span class="fase-num">Antes</span><span class="fase-txt">Mato até à porta<em>?</em></span></p>
+        <p class="fase f2"><span class="fase-num">Durante</span><span class="fase-txt">A HM entra<em>.</em></span></p>
+      </div>
+      <div class="hero-fim">
+        <h1 class="hero-titulo"><span class="linha"><span>O seu terreno</span></span><span class="linha laranja"><span>em paz.</span></span></h1>
+        <p class="hero-baixo">Limpeza de terrenos, abate e poda de árvores · Alcoentre</p>
+        <a class="corte hero-cta" href="https://wa.me/351926898369?text=Ol%C3%A1%2C%20gostava%20de%20pedir%20um%20or%C3%A7amento%20para%20limpar%20o%20meu%20terreno." data-cta="hero" target="_blank" rel="noopener">Pedir orçamento grátis</a>
+      </div>
+      <div class="hero-barra" aria-hidden="true"><span></span></div>
+      <p class="hero-dica" aria-hidden="true">Desça e veja o terreno a ficar limpo</p>
     </div>
   </section>
 

@@ -171,7 +171,7 @@ function noScroll(){
   subPalco.style.setProperty('--ch',Math.max(0,(vh-cy)*Math.min(1,k*1.25)).toFixed(0)+'px');
   const ip=Math.min(subPassos.length-1,Math.floor(k*subPassos.length*1.02));
   subPassos.forEach((li,i)=>li.classList.toggle('ve',i===ip&&k>0.02));
-  const ra=altura.getBoundingClientRect();if(ra.top<vh&&ra.bottom>0&&!calmo)altImg.style.transform=`translateY(${(ra.top/vh)*-8}%) scale(1.08)`;
+  const ra=altura?altura.getBoundingClientRect():null;if(ra&&ra.top<vh&&ra.bottom>0&&!calmo)altImg.style.transform=`translateY(${(ra.top/vh)*-8}%) scale(1.08)`;
   const fimHero=heroEl.offsetHeight-vh;
   $('#topo').classList.toggle('cheio',y>fimHero+vh*.6);
   const rp=pedido.getBoundingClientRect();fixo.classList.toggle('ve',aberto&&y>fimHero+vh*.3&&!(rp.top<vh*.7&&rp.bottom>0));
@@ -197,18 +197,7 @@ cr.addEventListener('input',()=>comp.style.setProperty('--x',cr.value+'%'));
 // mostra que se arrasta: a linha passeia uma vez quando entra no ecrã
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!calmo){o.disconnect();const t0=performance.now();const f=()=>{const k=(performance.now()-t0)/1600;if(k>1)return;const v=50+Math.sin(k*Math.PI*2)*22;cr.value=v;comp.style.setProperty('--x',v+'%');requestAnimationFrame(f)};f()}},{threshold:.6}).observe(comp);
 
-/* ---------- obras: monte de fotografias que se atiram para trás ---------- */
-const monte=$('#monte'),cartas=$$('.carta',monte),conta=$('#conta');let ordem=cartas.map((_,i)=>i),vista=1;
-function arruma(){ordem.forEach((ci,pos)=>{const c=cartas[ci];c.style.zIndex=cartas.length-pos;const rot=pos===0?0:((ci*37)%9-4)*1.6;c.style.transform=`translate(${pos*6}px,${pos*6}px) rotate(${rot}deg) scale(${1-pos*.025})`;c.style.opacity=pos>4?0:1})}
-function atira(dir=1){const ci=ordem.shift();const c=cartas[ci];c.style.transform=`translate(${dir*120}%,-6%) rotate(${dir*24}deg)`;c.style.zIndex=99;
-  setTimeout(()=>{ordem.push(ci);arruma()},380);vista=vista%cartas.length+1;conta.textContent=vista}
-arruma();
-$('#proxima').addEventListener('click',()=>atira(1));
-let ag=null;
-monte.addEventListener('pointerdown',e=>{const c=cartas[ordem[0]];if(!c.contains(e.target))return;ag={x:e.clientX,y:e.clientY,c,id:e.pointerId};c.classList.add('arrasta');c.setPointerCapture(e.pointerId)});
-monte.addEventListener('pointermove',e=>{if(!ag)return;const dx=e.clientX-ag.x;ag.dx=dx;ag.c.style.transform=`translate(${dx}px,${(e.clientY-ag.y)*.3}px) rotate(${dx/14}deg)`});
-const solta=()=>{if(!ag)return;ag.c.classList.remove('arrasta');if(Math.abs(ag.dx||0)>90)atira(Math.sign(ag.dx));else arruma();ag=null};
-monte.addEventListener('pointerup',solta);monte.addEventListener('pointercancel',solta);
+/* ---------- obras: secção retirada a 7/12 (pedido do Fábio) ---------- */
 
 /* ---------- menu: a fotografia muda com um corte ---------- */
 const mfotos=$$('.menu-fotos img'),mlinks=$$('.menu-lista a');let mAtual=0;

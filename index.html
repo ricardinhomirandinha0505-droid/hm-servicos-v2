@@ -15,7 +15,8 @@
 <link rel="icon" href="img/logo-hm.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="servicos/servico.css?v=1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"HM Serviços","alternateName":"HM Desmatações","description":"Limpeza de terrenos, abate e poda de árvores em altura, trituração de cepos, terraplanagem e transporte de sobrantes.","telephone":"+351926898369","email":"hmdesmatacoes@hotmail.com","address":{"@type":"PostalAddress","streetAddress":"Casais das Boiças","addressLocality":"Alcoentre","postalCode":"2065-101","addressCountry":"PT"},"areaServed":"Portugal Continental","sameAs":["https://www.facebook.com/HM.Desmatacoes/","https://www.instagram.com/hm.desmatacoes/"],"image":"img/poste-corda.webp","openingHours":"Mo-Su 00:00-23:59"}
 </script>
@@ -45,14 +46,12 @@
     <div class="hero-txt">
       <p class="eti">Limpeza de terrenos · Abate de árvores · Alcoentre</p>
       <h1>O seu terreno<br><span class="laranja">em paz.</span></h1>
-      <svg class="onda" viewBox="0 0 240 12" aria-hidden="true"><path d="M2 6c10-6 20 6 30 0s20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0"/></svg>
       <p class="hero-sub">Limpamos terrenos, cortamos e podamos árvores em altura e levamos tudo no fim. Uma só equipa, do primeiro corte ao último camião.</p>
       <div class="hero-ctas">
         <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%2C%20gostava%20de%20pedir%20um%20or%C3%A7amento%20para%20limpar%20o%20meu%20terreno." data-cta="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento grátis</a>
         <a class="btn btn-linha" href="#trabalho">Ver o trabalho</a>
       </div>
       <p class="hero-nota">Mande fotografias do terreno e respondemos com o orçamento.</p>
-      <ul class="chips"><li>Orçamento gratuito</li><li>Árvores em altura por cordas</li><li>Levamos os sobrantes</li></ul>
     </div>
   </section>
 
@@ -68,7 +67,7 @@
         <div class="ad-antes"><img src="img/lote-antes.webp" alt="O mesmo lote cheio de mato alto antes da limpeza" loading="lazy"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Mostrar mais do antes ou do depois" id="comparar-r">
         <span class="ad-pega" aria-hidden="true"></span>
-        <span class="ad-et a">Antes</span><span class="ad-et d">Depois</span>
+        <span class="ad-et a">Antes</span><span class="ad-et d">Depois</span><span class="ad-dica">Arraste para comparar</span>
       </div>
       <figure><img src="img/pinheiro-alto.webp" alt="Arborista da HM no topo de um pinheiro, preso por cordas" loading="lazy"><figcaption>Pinheiro em altura</figcaption></figure>
       <figure><img src="img/palmeira-altura-800.webp" alt="Poda de uma palmeira em altura pela HM" loading="lazy"><figcaption>Palmeira por cordas</figcaption></figure>
@@ -106,17 +105,16 @@
 
   <!-- 4. SERVIÇOS -->
   <section id="servicos" class="claro">
-    <p class="eti">Serviços</p>
-    <h2>Tudo o que o seu terreno precisa.</h2>
-    <p class="cab-sub largo">Uma só equipa e um só orçamento. O trabalho só acaba quando o terreno fica limpo.</p>
-    <ol class="servicos">
-      <li><span class="n">01</span><b>Abate de árvores</b><p>No chão e em altura, com a queda controlada.</p></li>
-      <li><span class="n">02</span><b>Poda em altura</b><p>Por cordas, onde a máquina não chega.</p></li>
-      <li><span class="n">03</span><b>Limpeza de terrenos</b><p>Mato, silvas e faixas de gestão de combustível.</p></li>
-      <li><span class="n">04</span><b>Trituração de cepos</b><p>Cepos e ramos triturados no local.</p></li>
-      <li><span class="n">05</span><b>Terraplanagem</b><p>Terrenos preparados para construir ou cultivar.</p></li>
-      <li><span class="n">06</span><b>Transporte de sobrantes</b><p>Levamos tudo e valorizamos os resíduos verdes.</p></li>
-    </ol>
+    <div class="cab"><div><p class="eti">Serviços</p><h2>Escolha o que o seu terreno precisa.</h2></div>
+    <p class="cab-sub">Carregue num serviço para ver o que é, como fazemos e um vídeo a explicar.</p></div>
+    <nav class="sv-botoes" aria-label="Serviços da HM">
+        <a class="sv-botao" href="servicos/limpeza-de-terrenos/"><img src="img/icones/limpeza-de-terrenos.png" alt="" width="72" height="72" loading="lazy"><b>Limpeza de terrenos</b><span class="sv-seta" aria-hidden="true">→</span></a>
+        <a class="sv-botao" href="servicos/abate-de-arvores/"><img src="img/icones/abate-de-arvores.png" alt="" width="72" height="72" loading="lazy"><b>Abate de árvores</b><span class="sv-seta" aria-hidden="true">→</span></a>
+        <a class="sv-botao" href="servicos/trituracao-de-cepos/"><img src="img/icones/trituracao-de-cepos.png" alt="" width="72" height="72" loading="lazy"><b>Trituração de cepos</b><span class="sv-seta" aria-hidden="true">→</span></a>
+        <a class="sv-botao" href="servicos/transporte-de-sobrantes/"><img src="img/icones/transporte-de-sobrantes.png" alt="" width="72" height="72" loading="lazy"><b>Transporte de sobrantes</b><span class="sv-seta" aria-hidden="true">→</span></a>
+        <a class="sv-botao" href="servicos/residuos-verdes/"><img src="img/icones/residuos-verdes.png" alt="" width="72" height="72" loading="lazy"><b>Resíduos verdes</b><span class="sv-seta" aria-hidden="true">→</span></a>
+    </nav>
+    <p class="sv-tambem">Também fazemos <b>poda em altura</b> e <b>terraplanagem</b>. <a href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento." data-cta="servicos" target="_blank" rel="noopener">Pergunte-nos no WhatsApp →</a></p>
   </section>
 
   <!-- 5. COMO FUNCIONA -->
@@ -210,6 +208,6 @@
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a12 12 0 0 1-4.7-4.1c-.4-.5-1-1.6-1-2.6s.6-1.6.8-1.8.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.6 2.6 0 0 1-.1 1.5z"/></symbol></svg>
-<script src="js/site.js?v=3" defer></script>
+<script src="js/site.js?v=4" defer></script>
 </body>
 </html>

@@ -29,7 +29,11 @@ $$('.passos li').forEach((li,i)=>new IntersectionObserver((es,o)=>{if(es[0].isIn
 /* ---------- antes e depois ---------- */
 const comp=$('#comparar'),cr=$('#comparar-r');
 cr.addEventListener('input',()=>comp.style.setProperty('--x',cr.value+'%'));
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!calmo){o.disconnect();const t0=performance.now();const f=()=>{const k=(performance.now()-t0)/1600;if(k>1)return;const v=50+Math.sin(k*Math.PI*2)*22;cr.value=v;comp.style.setProperty('--x',v+'%');requestAnimationFrame(f)};f()}},{threshold:.6}).observe(comp);
+// anda sozinho como um GIF (vai e vem) enquanto está no ecrã; para de vez quando o cliente lhe toca
+let adVis=false,adMao=false,adT0=0;
+const adLoop=t=>{if(!adVis||adMao)return;if(!adT0)adT0=t;const k=((t-adT0)/4200)%1,f=k<.5?k*2:2-k*2,e=f*f*(3-2*f),v=8+e*84;cr.value=v;comp.style.setProperty('--x',v+'%');requestAnimationFrame(adLoop)};
+['pointerdown','touchstart','keydown'].forEach(ev=>comp.addEventListener(ev,()=>{adMao=true;comp.classList.add('tocado')},{passive:true}));
+if(!calmo)new IntersectionObserver(es=>{adVis=es[0].isIntersecting;if(adVis&&!adMao){adT0=0;requestAnimationFrame(adLoop)}},{threshold:.3}).observe(comp);
 
 /* ---------- carrossel: o do meio em destaque, os outros em leque ---------- */
 const car=$('#car'),cs=$$('.car-c',car),pontos=$('.car-pontos',car),N=cs.length;let at=0;

@@ -23,8 +23,14 @@ section{padding:clamp(72px,10vw,128px) max(var(--pad),calc((100% - var(--w))/2))
 /* botões */
 .btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--fb);text-decoration:none;padding:16px 22px;border-radius:6px;border:1.5px solid transparent;cursor:pointer;transition:transform .25s var(--e),background .25s,border-color .25s}
 .btn svg{width:20px;height:20px;fill:currentColor}
-.btn-wa{background:var(--or);color:var(--ink)}
-.btn-wa:hover{transform:translateY(-2px);background:#ff8a26}
+.btn-wa{background:linear-gradient(180deg,#ff7d12,#e65f00);color:#fff;font-weight:800;letter-spacing:.01em;text-shadow:0 1px 1px rgba(0,0,0,.25);
+  box-shadow:0 0 0 0 rgba(252,114,0,.55),0 10px 26px rgba(252,114,0,.35);position:relative;overflow:hidden;animation:chama 2.6s ease-out infinite}
+.btn-wa::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:brilho 3.2s ease-in-out infinite}
+.btn-wa svg{width:22px;height:22px}
+.btn-wa:hover{transform:translateY(-2px);background:linear-gradient(180deg,#ff8a26,#f06a00);box-shadow:0 14px 34px rgba(252,114,0,.5)}
+.btn-wa.pequeno,.fixo .btn-wa,.form-pe .btn-wa{animation:none}
+@keyframes chama{0%{box-shadow:0 0 0 0 rgba(252,114,0,.55),0 10px 26px rgba(252,114,0,.35)}70%,100%{box-shadow:0 0 0 14px rgba(252,114,0,0),0 10px 26px rgba(252,114,0,.35)}}
+@keyframes brilho{0%,55%{left:-60%}100%{left:130%}}
 .btn-linha{background:transparent;color:inherit;border-color:rgba(255,255,255,.28)}
 .claro .btn-linha{border-color:rgba(0,0,0,.25)}
 .btn-linha:hover{border-color:var(--or)}
@@ -194,3 +200,7 @@ section{padding:clamp(72px,10vw,128px) max(var(--pad),calc((100% - var(--w))/2))
   .cartao-form{padding:22px 18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.sobe{opacity:1;transform:none}}
+
+.sv-tambem{margin-top:26px;color:#55554f;font-size:16px}.sv-tambem a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--or)}
+.ad-dica{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(16,16,16,.8);color:#fff;font:600 13px/1 var(--fb);padding:9px 14px;border-radius:30px;pointer-events:none;transition:opacity .4s}
+.ad-comparar.tocado .ad-dica{opacity:0}

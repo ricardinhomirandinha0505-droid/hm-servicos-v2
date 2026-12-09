@@ -1,0 +1,63 @@
+/* Páginas de serviço da HM (9/12/2026) + botões com os ícones da capa do Facebook (usados também na página principal) */
+.sv-hero{position:relative;min-height:88svh;display:flex;align-items:center;padding-top:120px;overflow:hidden}
+.sv-hero-foto{position:absolute;inset:0 0 0 45%}
+.sv-hero-foto img{width:100%;height:100%;object-fit:cover}
+.sv-hero-foto::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(16,16,16,.5) 25%,rgba(16,16,16,0) 60%)}
+.sv-hero-txt{position:relative;z-index:2;width:100%}
+.sv-hero h1{font-size:clamp(52px,7vw,104px);max-width:11ch}
+.voltar{display:inline-block;font:600 14px/1 var(--fb);color:#b9b9b3;text-decoration:none;margin-bottom:28px}
+.voltar:hover{color:var(--or)}
+.sv-hero .eti{display:flex;align-items:center;gap:10px}
+.sv-hero .eti img{width:28px;height:28px}
+
+.sv-oque{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,90px);align-items:center}
+.sv-oque-txt h2{margin-bottom:22px}
+.sv-oque-txt p:not(.eti){color:#3d3d38;max-width:56ch;font-size:18px}
+.sv-oque-txt .btn{margin-top:14px}
+.sv-reel{margin:0;justify-self:center;width:min(340px,100%)}
+.sv-reel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#111;box-shadow:0 0 0 2px var(--or),0 30px 60px rgba(0,0,0,.25)}
+.sv-reel figcaption{text-align:center;font:600 14px/1 var(--fb);color:#66665f;margin-top:14px}
+
+.sv-inclui{border-top-color:#2e2e2b}
+.sv-inclui li{border-color:#2e2e2b!important}
+.sv-inclui p{color:#b9b9b3}
+
+#real .real-video{margin:44px auto 36px}
+.real-video video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#111}
+
+.sv-prova{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.sv-prova figure{margin:0;position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/5;background:#ddd}
+.sv-prova img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.sv-prova figure:hover img{transform:scale(1.05)}
+.sv-prova figcaption{position:absolute;left:14px;bottom:12px;font:600 14px/1 var(--fb);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.sv-prova figcaption::before{content:'';display:inline-block;width:16px;height:2px;background:var(--or);margin-right:8px;vertical-align:4px}
+
+/* botões dos serviços (ícones da capa do Facebook) */
+.sv-botoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:48px}
+.sv-botao{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:26px 22px 24px;border:1.5px solid #2e2e2b;border-radius:12px;background:#161615;text-decoration:none;color:var(--br);
+  transition:transform .35s var(--e),border-color .3s,background .3s,box-shadow .35s}
+.sv-botao img{width:64px;height:64px;transition:transform .45s var(--e)}
+.sv-botao b{font:800 24px/1.05 var(--fc);text-transform:uppercase;max-width:9ch}
+.sv-seta{position:absolute;right:20px;bottom:22px;font:700 22px/1 var(--fb);color:var(--or);transform:translateX(-6px);opacity:.5;transition:transform .35s var(--e),opacity .3s}
+.sv-botao:hover,.sv-botao:focus-visible{transform:translateY(-6px);border-color:var(--or);background:#1d1a17;box-shadow:0 18px 40px rgba(252,114,0,.16);outline:none}
+.sv-botao:hover img{transform:scale(1.1) rotate(-4deg)}
+.sv-botao:hover .sv-seta{transform:none;opacity:1}
+.sv-botao[aria-current="page"]{border-color:var(--or);opacity:.55;pointer-events:none}
+.claro .sv-botao{background:#fff;border-color:#dedbd2;color:var(--ink)}
+.claro .sv-botao:hover{background:#fff7ef}
+
+.sv-final .contactos{margin-top:0;align-self:center}
+
+@media (max-width:900px){
+  .sv-hero{flex-direction:column;align-items:stretch;padding-top:0;min-height:auto}
+  .sv-hero-foto{position:relative;inset:auto;height:46svh}
+  .sv-hero-foto::after{background:linear-gradient(0deg,var(--ink) 0,rgba(16,16,16,0) 50%)}
+  .sv-hero-txt{margin-top:-60px;padding-bottom:56px}
+  .voltar{margin-bottom:18px}
+  .sv-oque{grid-template-columns:1fr}
+  .sv-prova{grid-template-columns:1fr 1fr}.sv-prova figure:first-child{grid-column:span 2;aspect-ratio:4/3}
+  .sv-botoes{grid-template-columns:1fr 1fr}
+  .sv-botoes .sv-botao:last-child:nth-child(odd){grid-column:span 2}
+  .sv-botao{padding:20px 16px}
+  .sv-botao b{font-size:20px}
+}

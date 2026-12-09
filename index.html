@@ -7,7 +7,7 @@
 <meta name="description" content="HM Serviços, Alcoentre: limpeza de terrenos, abate e poda de árvores em altura por cordas, trituração de cepos e transporte de sobrantes. Orçamento gratuito pelo WhatsApp.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:url" content="https://ricardinhomirandinha0505-droid.github.io/hm-servicos/">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#101010">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HM Serviços | O seu terreno em paz">
 <meta property="og:description" content="Limpeza de terrenos, abate e poda de árvores em altura. Peça o orçamento gratuito pelo WhatsApp.">
@@ -15,123 +15,161 @@
 <link rel="icon" href="img/logo-hm.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"HM Serviços","alternateName":"HM Desmatações","description":"Limpeza de terrenos, abate e poda de árvores em altura, trituração de cepos, terraplanagem e transporte de sobrantes.","telephone":"+351926898369","email":"hmdesmatacoes@hotmail.com","address":{"@type":"PostalAddress","streetAddress":"Casais das Boiças","addressLocality":"Alcoentre","postalCode":"2065-101","addressCountry":"PT"},"areaServed":"Portugal Continental","sameAs":["https://www.facebook.com/HM.Desmatacoes/","https://www.instagram.com/hm.desmatacoes/"],"image":"img/poste-corda.webp","openingHours":"Mo-Su 00:00-23:59"}
 </script>
 </head>
-<body class="a-abrir">
+<body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-<!-- ABERTURA: o mato que se corta -->
-<div id="mato" aria-hidden="true">
-  <canvas id="mato-tela"></canvas>
-  <button id="mato-saltar" type="button">Saltar</button>
-</div>
-
 <header id="topo">
-  <a href="#inicio" class="marca" aria-label="HM Serviços, início"><span id="marca-lugar"></span><span class="marca-nome">HM Serviços</span></a>
-  <nav class="topo-acoes">
-    <a class="topo-ico" href="tel:+351926898369" aria-label="Ligar para a HM Serviços" data-cta="topo-ligar"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
-    <button id="menu-abrir" class="corte" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  </nav>
+  <div class="topo-in">
+    <a href="#inicio" class="marca" aria-label="HM Serviços, início"><img src="img/logo-hm-branco.svg" alt="" width="40" height="40"><span>HM Serviços</span></a>
+    <nav class="topo-links" aria-label="Menu principal">
+      <a href="#trabalho">Trabalho</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="topo-tel" href="tel:+351926898369" data-cta="topo-ligar">926 898 369</a>
+      <a class="btn btn-wa pequeno" href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento%20gratuito." data-cta="topo-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
 </header>
 
-<div id="menu" hidden>
-  <div class="menu-fotos" aria-hidden="true">
-    <img src="img/rocadora.webp" alt="" class="on"><img src="img/pinheiro-topo.webp" alt=""><img src="img/lote-depois.webp" alt=""><img src="img/palmeira-altura.webp" alt=""><img src="img/escavadora-terreno.webp" alt="">
-  </div>
-  <nav aria-label="Menu principal" class="menu-lista">
-    <a href="#servicos" data-i="0"><span>Serviços</span></a>
-    <a href="#subida" data-i="1"><span>Como trabalhamos</span></a>
-    <a href="#antes-depois" data-i="2"><span>Antes e depois</span></a>
-    <a href="#pedido" data-i="3"><span>Orçamento</span></a>
-  </nav>
-  <div class="menu-contacto">
-    <a href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento." data-cta="menu-whatsapp">WhatsApp 926 898 369</a>
-    <a href="mailto:hmdesmatacoes@hotmail.com" data-cta="menu-email">hmdesmatacoes@hotmail.com</a>
-  </div>
-</div>
-</div>
-
 <main id="conteudo">
-  <section id="inicio" class="hero">
-    <div class="hero-moldura">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="media/limpeza/tlm-ini.webp"><img class="hero-capa" src="media/limpeza/pc-ini.webp" alt="Casa de campo vista do ar, com o terreno à volta tomado pelo mato" fetchpriority="high"></picture>
-      <video id="hero-tela" muted playsinline preload="none" aria-hidden="true"></video>
-      <div class="hero-sombra"></div>
-      <div id="logo-palco"></div>
-      <div class="hero-fases" aria-hidden="true">
-        <p class="fase f1"><span class="fase-num">Antes</span><span class="fase-txt">Mato até à porta<em>?</em></span></p>
-        <p class="fase f2"><span class="fase-num">Durante</span><span class="fase-txt">A HM entra<em>.</em></span></p>
+  <!-- 1. HERO: texto à esquerda, o terreno a limpar-se em vídeo (loop) à direita -->
+  <section id="inicio" class="hero escuro">
+    <div class="hero-video">
+      <video id="hero-video" muted loop playsinline autoplay preload="metadata" poster="media/hero-loop-pc-capa.webp" aria-hidden="true"></video>
+    </div>
+    <div class="hero-txt">
+      <p class="eti">Limpeza de terrenos · Abate de árvores · Alcoentre</p>
+      <h1>O seu terreno<br><span class="laranja">em paz.</span></h1>
+      <svg class="onda" viewBox="0 0 240 12" aria-hidden="true"><path d="M2 6c10-6 20 6 30 0s20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0"/></svg>
+      <p class="hero-sub">Limpamos terrenos, cortamos e podamos árvores em altura e levamos tudo no fim. Uma só equipa, do primeiro corte ao último camião.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%2C%20gostava%20de%20pedir%20um%20or%C3%A7amento%20para%20limpar%20o%20meu%20terreno." data-cta="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento grátis</a>
+        <a class="btn btn-linha" href="#trabalho">Ver o trabalho</a>
       </div>
-      <div class="hero-fim">
-        <h1 class="hero-titulo"><span class="linha"><span>O seu terreno</span></span><span class="linha laranja"><span>em paz.</span></span></h1>
-        <p class="hero-baixo">Limpeza de terrenos, abate e poda de árvores · Alcoentre</p>
-        <a class="corte hero-cta" href="https://wa.me/351926898369?text=Ol%C3%A1%2C%20gostava%20de%20pedir%20um%20or%C3%A7amento%20para%20limpar%20o%20meu%20terreno." data-cta="hero" target="_blank" rel="noopener">Pedir orçamento grátis</a>
-      </div>
-      <div class="hero-barra" aria-hidden="true"><span></span></div>
-      <p class="hero-dica" aria-hidden="true">Desça e veja o terreno a ficar limpo</p>
+      <p class="hero-nota">Mande fotografias do terreno e respondemos com o orçamento.</p>
+      <ul class="chips"><li>Orçamento gratuito</li><li>Árvores em altura por cordas</li><li>Levamos os sobrantes</li></ul>
     </div>
   </section>
 
-  <section id="servicos" class="verbos" aria-labelledby="servicos-t">
-    <h2 id="servicos-t" class="verbos-t">O que fazemos ao seu terreno?</h2>
-    <p class="verbos-sub">Tudo, do primeiro corte ao último camião. O trabalho só acaba quando o terreno fica limpo.</p>
-    <ol class="lista-verbos">
-      <li data-foto="img/motosserra-tronco-800.webp"><span class="v">Cortamos</span><span class="d">Abate de árvores no chão e em altura, com a queda controlada.</span><img src="img/motosserra-tronco-800.webp" alt="Operador da HM a cortar um tronco de pinheiro com motosserra" loading="lazy"></li>
-      <li data-foto="img/palmeira-perto-800.webp"><span class="v">Podamos</span><span class="d">Poda em altura por cordas, onde a máquina não chega.</span><img src="img/palmeira-perto-800.webp" alt="Arborista da HM preso por cordas a podar uma palmeira" loading="lazy"></li>
-      <li data-foto="img/rocadora-800.webp"><span class="v">Limpamos</span><span class="d">Limpeza de terrenos e faixas de gestão de combustível.</span><img src="img/rocadora-800.webp" alt="Operador da HM com roçadora a limpar mato alto" loading="lazy"></li>
-      <li data-foto="img/pinheiro-topo-800.webp"><span class="v">Trituramos</span><span class="d">Trituração de cepos e de ramos, sem deixar nada para trás.</span><img src="img/pinheiro-topo-800.webp" alt="Pinheiro desramado pela HM com os ramos no chão prontos a triturar" loading="lazy"></li>
-      <li data-foto="img/escavadora-terreno-800.webp"><span class="v">Nivelamos</span><span class="d">Terraplanagem e preparação de terrenos para construir ou cultivar.</span><img src="img/escavadora-terreno-800.webp" alt="Escavadora da HM a preparar um terreno" loading="lazy"></li>
-      <li data-foto="img/tronco-grua-800.webp"><span class="v">Transportamos</span><span class="d">Transporte de sobrantes e valorização dos resíduos verdes.</span><img src="img/tronco-grua-800.webp" alt="Tronco de pinheiro carregado no camião da HM com a grua" loading="lazy"></li>
+  <!-- 2. PROVA: o trabalho fala antes de nós -->
+  <section id="trabalho" class="claro">
+    <div class="cab">
+      <div><p class="eti">Trabalho real</p><h2>O trabalho fala antes de nós.</h2></div>
+      <p class="cab-sub">Fotografias de obras feitas pela equipa HM. Arraste a linha e veja o mesmo lote antes e depois.</p>
+    </div>
+    <div class="mosaico">
+      <div class="ad-comparar m-grande" id="comparar" style="--x:50%">
+        <img src="img/lote-depois.webp" alt="Lote junto a moradias depois da limpeza da HM" loading="lazy">
+        <div class="ad-antes"><img src="img/lote-antes.webp" alt="O mesmo lote cheio de mato alto antes da limpeza" loading="lazy"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Mostrar mais do antes ou do depois" id="comparar-r">
+        <span class="ad-pega" aria-hidden="true"></span>
+        <span class="ad-et a">Antes</span><span class="ad-et d">Depois</span>
+      </div>
+      <figure><img src="img/pinheiro-alto.webp" alt="Arborista da HM no topo de um pinheiro, preso por cordas" loading="lazy"><figcaption>Pinheiro em altura</figcaption></figure>
+      <figure><img src="img/palmeira-altura-800.webp" alt="Poda de uma palmeira em altura pela HM" loading="lazy"><figcaption>Palmeira por cordas</figcaption></figure>
+      <figure><img src="img/campo-depois-800.webp" alt="Terreno limpo pela HM" loading="lazy"><figcaption>Terreno limpo</figcaption></figure>
+      <figure><img src="img/escavadora-obra-800.webp" alt="Escavadora da HM a preparar um terreno" loading="lazy"><figcaption>Terraplanagem</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 3. CARROSSEL: o reel dos trabalhos + um cartão por trabalho -->
+  <section id="carrossel" class="escuro grelha-fundo">
+    <div class="car-txt">
+      <p class="eti">Seis trabalhos · 20 segundos</p>
+      <h2>Veja o que a HM faz ao seu terreno.</h2>
+      <p>Do mato até ao peito à árvore em cima do telhado. Passe os cartões ou veja o vídeo.</p>
+      <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20vi%20o%20v%C3%ADdeo%20e%20queria%20um%20or%C3%A7amento." data-cta="carrossel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento grátis</a>
+    </div>
+    <div class="car" id="car" aria-roledescription="carrossel" aria-label="Os trabalhos da HM">
+      <div class="car-pista">
+        <article class="car-c reel" aria-label="Vídeo: o que fazemos">
+          <video src="media/reel-trabalhos.mp4" poster="media/reel-trabalhos-capa.webp" muted loop playsinline preload="none"></video>
+          <div class="car-leg"><b>O que fazemos</b><span>Os seis trabalhos em 20 s</span></div>
+        </article>
+        <article class="car-c"><img src="img/motosserra-tronco-800.webp" alt="Operador da HM a cortar um tronco com motosserra" loading="lazy"><div class="car-leg"><b>Cortamos</b><span>Abate no chão e em altura</span></div></article>
+        <article class="car-c"><img src="img/palmeira-perto-800.webp" alt="Arborista da HM preso por cordas a podar uma palmeira" loading="lazy"><div class="car-leg"><b>Podamos</b><span>Por cordas, onde a máquina não chega</span></div></article>
+        <article class="car-c"><img src="img/rocadora-800.webp" alt="Operador da HM com roçadora a limpar mato alto" loading="lazy"><div class="car-leg"><b>Limpamos</b><span>Terrenos e faixas de combustível</span></div></article>
+        <article class="car-c"><img src="img/pinheiro-topo-800.webp" alt="Pinheiro desramado pela HM com os ramos no chão" loading="lazy"><div class="car-leg"><b>Trituramos</b><span>Cepos e ramos, nada fica para trás</span></div></article>
+        <article class="car-c"><img src="img/escavadora-vertical-800.webp" alt="Escavadora da HM num terreno" loading="lazy"><div class="car-leg"><b>Nivelamos</b><span>Terraplanagem e preparação</span></div></article>
+        <article class="car-c"><img src="img/tronco-grua-800.webp" alt="Tronco carregado no camião da HM com a grua" loading="lazy"><div class="car-leg"><b>Transportamos</b><span>Levamos os sobrantes</span></div></article>
+      </div>
+      <button class="car-seta ant" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="car-seta seg" type="button" aria-label="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="car-pontos" role="tablist"></div>
+    </div>
+  </section>
+
+  <!-- 4. SERVIÇOS -->
+  <section id="servicos" class="claro">
+    <p class="eti">Serviços</p>
+    <h2>Tudo o que o seu terreno precisa.</h2>
+    <p class="cab-sub largo">Uma só equipa e um só orçamento. O trabalho só acaba quando o terreno fica limpo.</p>
+    <ol class="servicos">
+      <li><span class="n">01</span><b>Abate de árvores</b><p>No chão e em altura, com a queda controlada.</p></li>
+      <li><span class="n">02</span><b>Poda em altura</b><p>Por cordas, onde a máquina não chega.</p></li>
+      <li><span class="n">03</span><b>Limpeza de terrenos</b><p>Mato, silvas e faixas de gestão de combustível.</p></li>
+      <li><span class="n">04</span><b>Trituração de cepos</b><p>Cepos e ramos triturados no local.</p></li>
+      <li><span class="n">05</span><b>Terraplanagem</b><p>Terrenos preparados para construir ou cultivar.</p></li>
+      <li><span class="n">06</span><b>Transporte de sobrantes</b><p>Levamos tudo e valorizamos os resíduos verdes.</p></li>
     </ol>
-    <div id="verbo-foto" aria-hidden="true"><img alt=""></div>
   </section>
 
-  <section id="subida" class="subida" aria-labelledby="subida-t">
-    <div class="subida-palco">
-      <img class="subida-foto" src="img/pinheiro-alto.webp" alt="Arborista da HM no topo de um pinheiro, preso por cordas, com os ramos já cortados no chão" loading="lazy">
-      <span class="subida-corda" aria-hidden="true"></span>
-      <div class="subida-sombra"></div>
-      <h2 id="subida-t" class="subida-t">Como se tira uma árvore sem estragar nada à volta?</h2>
-      <ol class="subida-passos">
-        <li><b>Ancoramos.</b>A corda presa no ponto mais forte da árvore.</li>
-        <li><b>Subimos.</b>Um de nós vai lá acima, preso, com a motosserra.</li>
-        <li><b>Cortamos por partes.</b>De cima para baixo, ramo a ramo.</li>
-        <li><b>Baixamos à corda.</b>Nada cai em cima do telhado, do muro ou dos fios.</li>
-        <li><b>Limpamos tudo.</b>Trituramos, carregamos e levamos.</li>
-      </ol>
+  <!-- 5. COMO FUNCIONA -->
+  <section id="como" class="escuro grelha-fundo">
+    <p class="eti">Como funciona</p>
+    <h2>Três passos até ao terreno limpo.</h2>
+    <ol class="passos">
+      <li><span class="n">01</span><b>Manda fotografias</b><p>Pelo WhatsApp: duas ou três do terreno ou da árvore, e onde fica.</p></li>
+      <li><span class="n">02</span><b>Recebe o orçamento</b><p>Gratuito e sem compromisso. Se for preciso, vamos ver ao local.</p></li>
+      <li><span class="n">03</span><b>Nós tratamos de tudo</b><p>Cortamos, limpamos, trituramos e levamos. Fica só o terreno limpo.</p></li>
+    </ol>
+    <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20mandar%20fotografias%20do%20meu%20terreno%20para%20um%20or%C3%A7amento." data-cta="como" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Mandar fotografias no WhatsApp</a>
+  </section>
+
+  <!-- 6. PERGUNTAS -->
+  <section id="perguntas" class="claro faq">
+    <div>
+      <p class="eti">Perguntas</p>
+      <h2>O que nos perguntam.</h2>
+      <p class="cab-sub">Outra dúvida? Pergunte diretamente.</p>
+      <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20tenho%20uma%20d%C3%BAvida." data-cta="faq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Perguntar no WhatsApp</a>
+    </div>
+    <div class="faq-lista">
+      <details><summary>Quanto custa limpar um terreno?</summary><p>Depende do tamanho, do mato e do acesso. Mande fotografias pelo WhatsApp e damos o orçamento, sem custo.</p></details>
+      <details><summary>Abatem árvores junto a casas?</summary><p>Sim. Subimos presos por cordas, cortamos de cima para baixo, por partes, e baixamos tudo à corda: nada cai em cima do telhado, do muro ou dos fios.</p></details>
+      <details><summary>Levam os ramos e os troncos?</summary><p>Sim. Trituramos, carregamos e levamos. Os resíduos verdes são valorizados.</p></details>
+      <details><summary>Fazem a avaliação de uma árvore?</summary><p>Sim, a avaliação é gratuita. Diga-nos onde fica e mande uma fotografia.</p></details>
+      <details><summary>Trabalham onde?</summary><p>Estamos em Alcoentre e trabalhamos em Portugal continental.</p></details>
     </div>
   </section>
 
-  <section id="antes-depois" class="ad" aria-labelledby="ad-t">
-    <div class="ad-texto">
-      <h2 id="ad-t">Como fica o terreno depois de passarmos?</h2>
-      <p>Assim. Arraste a linha e veja o mesmo lote antes e depois da HM.</p>
+  <!-- 7. CONTACTO + pedido em 3 passos -->
+  <section id="pedido" class="escuro final">
+    <div class="final-txt">
+      <p class="eti">Contacto</p>
+      <h2>Diga-nos o que precisa, onde e quando.</h2>
+      <p>Respondemos pelo WhatsApp, por telefone ou por email.</p>
+      <dl class="contactos">
+        <div><dt>Telefone</dt><dd><a href="tel:+351926898369" data-cta="final-ligar">926 898 369</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hmdesmatacoes@hotmail.com" data-cta="final-email">hmdesmatacoes@hotmail.com</a></dd></div>
+        <div><dt>Onde estamos</dt><dd>Casais das Boiças, Alcoentre</dd></div>
+      </dl>
     </div>
-    <div class="ad-comparar" id="comparar" style="--x:50%">
-      <img src="img/lote-depois.webp" alt="Lote junto a moradias depois da limpeza da HM" loading="lazy">
-      <div class="ad-antes"><img src="img/lote-antes.webp" alt="O mesmo lote cheio de mato alto antes da limpeza" loading="lazy"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Mostrar mais do antes ou do depois" id="comparar-r">
-      <span class="ad-pega" aria-hidden="true"></span>
-      <span class="ad-et a">Antes</span><span class="ad-et d">Depois</span>
-    </div>
-  </section>
-
-  <section id="pedido" class="pedido" aria-labelledby="pedido-t">
-    <h2 id="pedido-t">Quanto custa limpar o seu terreno?</h2>
-    <p class="pedido-sub">Depende do terreno. Responda a três perguntas e mande-nos fotografias pelo WhatsApp: o orçamento é gratuito.</p>
-    <form id="form" novalidate>
+    <form id="form" class="cartao-form" novalidate>
       <fieldset class="etapa ativa" data-e="1">
         <legend>1. O que precisa?</legend>
         <div class="opcoes">
-          <label><input type="radio" name="servico" value="Limpeza de terreno" required><img src="img/rocadora-800.webp" alt=""><span>Limpar terreno</span></label>
-          <label><input type="radio" name="servico" value="Abate ou poda de árvores"><img src="img/palmeira-perto-800.webp" alt=""><span>Abater ou podar árvores</span></label>
-          <label><input type="radio" name="servico" value="Avaliação gratuita de uma árvore"><img src="img/pinheiro-topo-800.webp" alt=""><span>Avaliar uma árvore</span></label>
-          <label><input type="radio" name="servico" value="Terraplanagem"><img src="img/escavadora-terreno-800.webp" alt=""><span>Terraplanagem</span></label>
-          <label><input type="radio" name="servico" value="Trituração de cepos"><img src="img/motosserra-tronco-800.webp" alt=""><span>Triturar cepos</span></label>
-          <label><input type="radio" name="servico" value="Transporte de sobrantes"><img src="img/tronco-grua-800.webp" alt=""><span>Transportar sobrantes</span></label>
+          <label><input type="radio" name="servico" value="Limpeza de terreno" required><span>Limpar terreno</span></label>
+          <label><input type="radio" name="servico" value="Abate ou poda de árvores"><span>Abater ou podar árvores</span></label>
+          <label><input type="radio" name="servico" value="Avaliação gratuita de uma árvore"><span>Avaliar uma árvore</span></label>
+          <label><input type="radio" name="servico" value="Terraplanagem"><span>Terraplanagem</span></label>
+          <label><input type="radio" name="servico" value="Trituração de cepos"><span>Triturar cepos</span></label>
+          <label><input type="radio" name="servico" value="Transporte de sobrantes"><span>Transportar sobrantes</span></label>
         </div>
       </fieldset>
       <fieldset class="etapa" data-e="2">
@@ -147,11 +185,11 @@
       <fieldset class="etapa" data-e="3">
         <legend>3. Como se chama?</legend>
         <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" required placeholder="O seu nome"></label>
-        <p class="nota">Ao enviar, abre o WhatsApp com o pedido escrito. Junte duas ou três fotografias do terreno e respondemos com o orçamento.</p>
+        <p class="nota">Ao enviar, abre o WhatsApp com o pedido escrito. Junte duas ou três fotografias do terreno.</p>
       </fieldset>
       <div class="form-pe">
-        <button type="button" id="voltar" class="corte fantasma" hidden>Voltar</button>
-        <button type="submit" id="seguinte" class="corte">Seguinte</button>
+        <button type="button" id="voltar" class="btn btn-linha" hidden>Voltar</button>
+        <button type="submit" id="seguinte" class="btn btn-wa">Seguinte</button>
       </div>
       <p class="form-erro" role="alert"></p>
     </form>
@@ -159,28 +197,19 @@
 </main>
 
 <footer class="rodape">
-  <div class="rodape-l">
-    <img src="img/logo-hm-branco.svg" alt="HM Serviços" width="64" height="64">
-    <p>Casais das Boiças, Alcoentre<br>Sempre aberto</p>
-  </div>
-  <div class="rodape-ico">
-    <a href="tel:+351926898369" aria-label="Ligar 926 898 369" data-cta="rodape-ligar"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
-    <a href="https://wa.me/351926898369" aria-label="WhatsApp" data-cta="rodape-whatsapp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.5-4 5 5 0 0 1-1-2.7 3 3 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6a8.6 8.6 0 0 0 1.6 2 7.8 7.8 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.4 2.4 0 0 1-.4 1.7z"/></svg></a>
-    <a href="mailto:hmdesmatacoes@hotmail.com" aria-label="Email" data-cta="rodape-email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm14 3-7 4.5L5 10v7h14z"/></svg></a>
-    <a href="https://www.facebook.com/HM.Desmatacoes/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
-    <a href="https://www.instagram.com/hm.desmatacoes/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
-  </div>
-  <div class="rodape-pe">
-    <span>© 2026 HM Serviços</span>
-    <button type="button" id="reduzir" aria-pressed="false">Reduzir movimento</button>
+  <div class="rodape-in">
+    <a href="#inicio" class="marca"><img src="img/logo-hm-branco.svg" alt="" width="36" height="36"><span>HM Serviços</span></a>
+    <span>Limpeza de terrenos e abate de árvores · Alcoentre · Sempre aberto</span>
+    <span class="redes"><a href="https://www.facebook.com/HM.Desmatacoes/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/hm.desmatacoes/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
 </footer>
 
 <div id="fixo" class="fixo">
-  <a class="fixo-wa corte" href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento%20gratuito." data-cta="fixo-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Pedir orçamento</a>
+  <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento%20gratuito." data-cta="fixo-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento grátis</a>
   <a class="fixo-tel" href="tel:+351926898369" aria-label="Ligar 926 898 369" data-cta="fixo-ligar"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
 </div>
 
-<script src="js/site.js?v=2" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a12 12 0 0 1-4.7-4.1c-.4-.5-1-1.6-1-2.6s.6-1.6.8-1.8.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.6 2.6 0 0 1-.1 1.5z"/></symbol></svg>
+<script src="js/site.js?v=3" defer></script>
 </body>
 </html>

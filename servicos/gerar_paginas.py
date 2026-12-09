@@ -17,6 +17,8 @@ def botoes_servicos(atual=None, pref='../'):
         out.append(f'<a class="sv-botao" href="{pref}{s["slug"]}/"{cur}><img src="{pref}../img/icones/{s["slug"]}.png" alt="" width="72" height="72" loading="lazy"><b>{e(s["curto"])}</b><span class="sv-seta" aria-hidden="true">→</span></a>')
     return '\n        '.join(out)
 
+RODAPE_HTML = open(os.path.join(AQUI, '_rodape.html'), encoding='utf-8').read().replace('{R}', '../../').strip()
+
 def pagina(s):
     sl = s['slug']
     inclui = '\n        '.join(f'<li><span class="n">{i+1:02d}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, (t, d) in enumerate(s['inclui']))
@@ -141,11 +143,12 @@ def pagina(s):
   </section>
 </main>
 
-<footer class="rodape"><div class="rodape-in"><a href="../../" class="marca"><img src="../../img/logo-hm-branco.svg" alt="" width="36" height="36"><span>HM Serviços</span></a><span>Limpeza de terrenos e abate de árvores · Alcoentre · Sempre aberto</span><span class="redes"><a href="https://www.facebook.com/HM.Desmatacoes/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/hm.desmatacoes/" target="_blank" rel="noopener">Instagram</a></span></div></footer>
+{RODAPE_HTML}
 
 <div id="fixo" class="fixo">{btn('Orçamento grátis', s['wa'], 'fixo-whatsapp')}<a class="fixo-tel" href="tel:+351926898369" aria-label="Ligar 926 898 369" data-cta="fixo-ligar"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a12 12 0 0 1-4.7-4.1c-.4-.5-1-1.6-1-2.6s.6-1.6.8-1.8.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.6 2.6 0 0 1-.1 1.5z"/></symbol></svg>
 <script src="../servico.js?v=1" defer></script>
+<script src="../../js/fundo.js?v=1" defer></script>
 </body>
 </html>
 '''

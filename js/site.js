@@ -28,17 +28,18 @@ let fQuer=0,tAtual=0,fLigado=false;
 if(calmo){capa.src=`media/limpeza/${vTipo}-fim.webp`;const s=capa.parentElement.querySelector('source');if(s)s.srcset='media/limpeza/tlm-fim.webp'}
 function desenhaF(){}
 function anda(){
-  // aproxima-se do ponto pedido pelo scroll com suavidade (sem saltos quando o scroll é brusco)
+  // aproxima-se do ponto pedido pelo scroll com suavidade; só pede um fotograma novo quando o anterior já chegou
   const d=hT.duration;
-  if(d&&hT.readyState>=2){const alvo=fQuer/(NF-1)*(d-.05);tAtual+=(alvo-tAtual)*.18;
-    if(Math.abs(hT.currentTime-tAtual)>.012&&!hT.seeking)hT.currentTime=tAtual}
+  if(d&&hT.readyState>=2){const alvo=fQuer/(NF-1)*(d-.05);tAtual+=(alvo-tAtual)*.22;
+    if(Math.abs(alvo-tAtual)<.004)tAtual=alvo;
+    if(!hT.seeking&&Math.abs(hT.currentTime-tAtual)>1/48)(hT.fastSeek&&toque?hT.fastSeek(tAtual):hT.currentTime=tAtual)}
   requestAnimationFrame(anda);
 }
 function ligaVideo(){
   if(fLigado||calmo)return;fLigado=true;
-  hT.src=`media/limpeza-${vTipo}.mp4`;hT.preload='auto';hT.load();
+  hT.src=`media/limpeza-${vTipo}.mp4?v=2`;hT.preload='auto';hT.load();
   hT.play().then(()=>hT.pause()).catch(()=>{}); // o Safari do iPhone só deixa procurar no vídeo depois de um play
-  hT.addEventListener('loadeddata',()=>{hT.pause();hT.classList.add('pronta');requestAnimationFrame(anda)},{once:true});
+  hT.addEventListener('loadeddata',()=>{hT.pause();hT.classList.add('pronta');capa.style.animation='none';requestAnimationFrame(anda)},{once:true});
 }
 
 /* ---------- abertura: o logótipo forma-se e voa para o topo ---------- */
@@ -150,33 +151,42 @@ $$('#menu nav a').forEach(a=>a.addEventListener('click',()=>mb.click()));
 /* ---------- scroll: hero, subida, altura, fixo ---------- */
 const moldura=$('.hero-moldura'),sub=$('.subida'),subFoto=$('.subida-foto'),subPalco=$('.subida-palco'),subPassos=$$('.subida-passos li');
 const altImg=$('.altura-foto img'),altura=$('.altura'),fixo=$('#fixo'),pedido=$('#pedido');
-function noScroll(){
-  const y=scrollY,vh=innerHeight;
+let medidas=null;
+function mede(){medidas={vh:innerHeight,vw:innerWidth,hH:heroEl.offsetHeight,hTop:heroEl.offsetTop,sH:sub.offsetHeight,sTop:sub.offsetTop,fh:subFoto.offsetHeight,fw:subFoto.offsetWidth,
+  aTop:altura?altura.offsetTop:0,aH:altura?altura.offsetHeight:0,pTop:pedido.offsetTop,pH:pedido.offsetHeight}}
+let pedidoF=0,ultK={};
+function marca(el,cls,v){const c=el.__c||(el.__c={});if(c[cls]!==v){c[cls]=v;el.classList.toggle(cls,v)}}
+function noScroll(){if(!pedidoF)pedidoF=requestAnimationFrame(desenhaScroll)}
+const f1=$('.f1'),f2=$('.f2'),barra=$('.hero-barra'),topo=$('#topo');
+function desenhaScroll(){
+  pedidoF=0;if(!medidas)mede();
+  const m=medidas,y=scrollY,vh=m.vh;
   if(!calmo){
-    const rh=heroEl.getBoundingClientRect(),kh=Math.max(0,Math.min(1,-rh.top/(rh.height-vh)));
-    const kv=Math.max(0,Math.min(1,(kh-.04)/.76));fQuer=Math.round((kv<.5?2*kv*kv:1-Math.pow(-2*kv+2,2)/2)*(NF-1));desenhaF();
-    $('.f1').classList.toggle('ve',aberto&&kh<.26);$('.f2').classList.toggle('ve',kh>.34&&kh<.7);
-    heroEl.classList.toggle('fim',kh>.78);heroEl.classList.toggle('andou',kh>.02);
-    $('.hero-barra').style.setProperty('--k',kh.toFixed(3));
-    const k=Math.max(0,Math.min(1,-rh.bottom/vh+1));moldura.style.transform=`scale(${1-k*.12})`;moldura.style.clipPath=`inset(${k*4}% ${k*4}% ${k*4}% ${k*4}% round ${k*14}px)`}
+    const top=m.hTop-y,kh=Math.max(0,Math.min(1,-top/(m.hH-vh)));
+    const kv=Math.max(0,Math.min(1,(kh-.04)/.76));fQuer=Math.round((kv<.5?2*kv*kv:1-Math.pow(-2*kv+2,2)/2)*(NF-1));
+    marca(f1,'ve',aberto&&kh<.26);marca(f2,'ve',kh>.34&&kh<.7);
+    marca(heroEl,'fim',kh>.78);marca(heroEl,'andou',kh>.02);
+    const kb=kh.toFixed(3);if(ultK.b!==kb){ultK.b=kb;barra.style.setProperty('--k',kb)}
+    const k=Math.max(0,Math.min(1,-(top+m.hH)/vh+1)),km=k.toFixed(3);
+    if(ultK.m!==km){ultK.m=km;moldura.style.transform=`scale(${1-k*.12})`;moldura.style.borderRadius=k>0?`${k*14}px`:''}}
   // subida: do chão ao arborista lá em cima
-  const r=sub.getBoundingClientRect(),k=Math.max(0,Math.min(1,-r.top/(r.height-vh)));
-  const fh=subFoto.offsetHeight,fw=subFoto.offsetWidth;
-  const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-  const y0=-(fh-vh),y1=Math.min(0,-(0.5*fh-0.42*vh)),yy=y0+(y1-y0)*e;
-  subFoto.style.setProperty('--y',yy.toFixed(1)+'px');
-  // a corda sobe do chão até ao arborista (no tronco, a 46% da largura e a metade da altura da fotografia)
-  const cy=0.5*fh+yy;
-  subPalco.style.setProperty('--cx',(innerWidth/2-fw*0.035)+'px');
-  subPalco.style.setProperty('--ch',Math.max(0,(vh-cy)*Math.min(1,k*1.25)).toFixed(0)+'px');
-  const ip=Math.min(subPassos.length-1,Math.floor(k*subPassos.length*1.02));
-  subPassos.forEach((li,i)=>li.classList.toggle('ve',i===ip&&k>0.02));
-  const ra=altura?altura.getBoundingClientRect():null;if(ra&&ra.top<vh&&ra.bottom>0&&!calmo)altImg.style.transform=`translateY(${(ra.top/vh)*-8}%) scale(1.08)`;
-  const fimHero=heroEl.offsetHeight-vh;
-  $('#topo').classList.toggle('cheio',y>fimHero+vh*.6);
-  const rp=pedido.getBoundingClientRect();fixo.classList.toggle('ve',aberto&&y>fimHero+vh*.3&&!(rp.top<vh*.7&&rp.bottom>0));
+  const st=m.sTop-y;
+  if(st<vh&&st+m.sH>0){
+    const k=Math.max(0,Math.min(1,-st/(m.sH-vh))),fh=m.fh,fw=m.fw;
+    const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    const y0=-(fh-vh),y1=Math.min(0,-(0.5*fh-0.42*vh)),yy=y0+(y1-y0)*e;
+    subFoto.style.setProperty('--y',yy.toFixed(1)+'px');
+    const cy=0.5*fh+yy;
+    subPalco.style.setProperty('--cx',(m.vw/2-fw*0.035)+'px');
+    subPalco.style.setProperty('--ch',Math.max(0,(vh-cy)*Math.min(1,k*1.25)).toFixed(0)+'px');
+    const ip=Math.min(subPassos.length-1,Math.floor(k*subPassos.length*1.02));
+    subPassos.forEach((li,i)=>marca(li,'ve',i===ip&&k>0.02))}
+  if(altura&&!calmo){const at=m.aTop-y;if(at<vh&&at+m.aH>0)altImg.style.transform=`translate3d(0,${(at/vh)*-8}%,0) scale(1.08)`}
+  const fimHero=m.hH-vh;
+  marca(topo,'cheio',y>fimHero+vh*.6);
+  const pt=m.pTop-y;marca(fixo,'ve',aberto&&y>fimHero+vh*.3&&!(pt<vh*.7&&pt+m.pH>0));
 }
-addEventListener('scroll',noScroll,{passive:true});addEventListener('resize',noScroll);subFoto.addEventListener('load',noScroll);noScroll();
+addEventListener('scroll',noScroll,{passive:true});addEventListener('resize',()=>{medidas=null;noScroll()});subFoto.addEventListener('load',()=>{medidas=null;noScroll()});addEventListener('load',()=>{medidas=null;noScroll()});noScroll();
 
 /* ---------- verbos ---------- */
 const lis=$$('.lista-verbos li'),vf=$('#verbo-foto'),vfi=$('img',vf);

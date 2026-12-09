@@ -198,7 +198,8 @@
     "Sim. Cortamos, trituramos e levamos no camião."
    ]
   ],
-  "wa": "Olá HM, queria um orçamento para abater uma árvore."
+  "wa": "Olá HM, queria um orçamento para abater uma árvore.",
+  "foco": "50% 30%"
  },
  {
   "slug": "poda-em-altura",
@@ -298,7 +299,8 @@
     "Depende da altura e do número de árvores. Mande uma fotografia pelo WhatsApp e damos o orçamento, sem custo."
    ]
   ],
-  "wa": "Olá HM, queria um orçamento para podar árvores."
+  "wa": "Olá HM, queria um orçamento para podar árvores.",
+  "foco": "82% 35%"
  },
  {
   "slug": "trituracao-de-cepos",
@@ -386,7 +388,8 @@
     "Podem ficar no terreno, a cobrir o chão, ou levamos no camião."
    ]
   ],
-  "wa": "Olá HM, queria um orçamento para triturar cepos."
+  "wa": "Olá HM, queria um orçamento para triturar cepos.",
+  "foco": "50% 45%"
  },
  {
   "slug": "transporte-de-sobrantes",
@@ -552,6 +555,7 @@
     "Pergunte-nos pelo WhatsApp e dizemos se dá."
    ]
   ],
-  "wa": "Olá HM, queria saber mais sobre a recolha de resíduos verdes."
+  "wa": "Olá HM, queria saber mais sobre a recolha de resíduos verdes.",
+  "foco": "50% 30%"
  }
 ]

@@ -221,13 +221,17 @@ section{padding:clamp(72px,10vw,128px) max(var(--pad),calc((100% - var(--w))/2))
 @media (max-width:900px){.rod-grelha{grid-template-columns:1fr 1fr;gap:36px 24px}.rod-marca{grid-column:span 2}.rodape{padding-top:56px}}
 @media (max-width:520px){.rod-grelha{grid-template-columns:1fr}.rod-marca{grid-column:auto}}
 
-/* transições: fade longo e suave para a cor da secção seguinte, com grão fino (9/12, v4) */
+/* transições: fade suave para a cor da secção seguinte; cor e grão desvanecem juntos (máscara), sem caixa visível (9/12, v5) */
 main>section{position:relative}
-main>section.escuro+section.claro::before,main>section.claro+section.escuro::before{content:'';position:absolute;left:0;right:0;top:-280px;height:281px;z-index:0;pointer-events:none}
-main>section.escuro+section.claro::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,linear-gradient(180deg,rgba(243,241,236,0) 0%,rgba(243,241,236,0.04) 12%,rgba(243,241,236,0.12) 25%,rgba(243,241,236,0.25) 38%,rgba(243,241,236,0.42) 50%,rgba(243,241,236,0.6) 62%,rgba(243,241,236,0.77) 74%,rgba(243,241,236,0.9) 86%,rgba(243,241,236,1) 100%);background-blend-mode:soft-light,normal}
-main>section.claro+section.escuro::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,linear-gradient(180deg,rgba(16,16,16,0) 0%,rgba(16,16,16,0.04) 12%,rgba(16,16,16,0.12) 25%,rgba(16,16,16,0.25) 38%,rgba(16,16,16,0.42) 50%,rgba(16,16,16,0.6) 62%,rgba(16,16,16,0.77) 74%,rgba(16,16,16,0.9) 86%,rgba(16,16,16,1) 100%);background-blend-mode:soft-light,normal}
+main>section.escuro+section.claro::before,main>section.claro+section.escuro::before{content:'';position:absolute;left:0;right:0;top:-280px;height:281px;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.04) 12%,rgba(0,0,0,0.12) 25%,rgba(0,0,0,0.25) 38%,rgba(0,0,0,0.42) 50%,rgba(0,0,0,0.6) 62%,rgba(0,0,0,0.77) 74%,rgba(0,0,0,0.9) 86%,rgba(0,0,0,1) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.04) 12%,rgba(0,0,0,0.12) 25%,rgba(0,0,0,0.25) 38%,rgba(0,0,0,0.42) 50%,rgba(0,0,0,0.6) 62%,rgba(0,0,0,0.77) 74%,rgba(0,0,0,0.9) 86%,rgba(0,0,0,1) 100%)}
+main>section.escuro+section.claro::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,#f3f1ec;background-blend-mode:soft-light,normal}
+main>section.claro+section.escuro::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,#101010;background-blend-mode:soft-light,normal}
+/* a seguir ao topo: fade curto, para não se ver no primeiro ecrã */
+main>section.hero+section::before{top:-140px!important;height:141px!important}
 main>section{padding-bottom:clamp(110px,12vw,170px)}
 main>section:has(+section.claro).escuro,main>section:has(+section.escuro).claro{padding-bottom:clamp(200px,20vw,290px)}
+main>section.hero{padding-bottom:64px!important}
 .hero-video{z-index:0!important}
 .car{z-index:1}
 main>section>*{position:relative;z-index:1}

@@ -26,14 +26,17 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 alvos.forEach(el=>io.observe(el));
 $$('.passos li').forEach((li,i)=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>li.classList.add('ve'),i*250);o.disconnect()}},{threshold:.6}).observe(li));
 
-/* ---------- antes e depois ---------- */
+/* ---------- antes e depois (só se existir) ---------- */
 const comp=$('#comparar'),cr=$('#comparar-r');
+if(comp){
 cr.addEventListener('input',()=>comp.style.setProperty('--x',cr.value+'%'));
 // anda sozinho como um GIF (vai e vem) enquanto está no ecrã; para de vez quando o cliente lhe toca
 let adVis=false,adMao=false,adT0=0;
 const adLoop=t=>{if(!adVis||adMao)return;if(!adT0)adT0=t;const k=((t-adT0)/4200)%1,f=k<.5?k*2:2-k*2,e=f*f*(3-2*f),v=8+e*84;cr.value=v;comp.style.setProperty('--x',v+'%');requestAnimationFrame(adLoop)};
 ['pointerdown','touchstart','keydown'].forEach(ev=>comp.addEventListener(ev,()=>{adMao=true;comp.classList.add('tocado')},{passive:true}));
 if(!calmo)new IntersectionObserver(es=>{adVis=es[0].isIntersecting;if(adVis&&!adMao){adT0=0;requestAnimationFrame(adLoop)}},{threshold:.3}).observe(comp);
+
+}
 
 /* ---------- carrossel: o do meio em destaque, os outros em leque ---------- */
 const car=$('#car'),cs=$$('.car-c',car),pontos=$('.car-pontos',car),N=cs.length;let at=0;
@@ -43,10 +46,11 @@ function vai(i){at=(i+N)%N;const w=cs[0].offsetWidth;
     c.style.transform=`translateX(${d*w*.78}px) scale(${ad?1-Math.min(ad,3)*.13:1})`;
     c.style.opacity=ad>2?0:ad?(ad>1?.35:.6):1;c.style.zIndex=10-ad;c.classList.toggle('ativo',!ad);
     const v=$('video',c);if(v){if(!ad){v.preload='auto';v.play().catch(()=>{})}else v.pause()}});
-  $$('button',pontos).forEach((b,j)=>b.setAttribute('aria-selected',j===at))}
+  $$('button',pontos).forEach((b,j)=>b.setAttribute('aria-selected',j===at));
+  const n=$('#car-n');if(n){n.textContent=String(at+1).padStart(2,'0');$('#car-t').textContent=String(N).padStart(2,'0');$('#car-p').style.width=((at+1)/N*100)+'%'}}
 cs.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==at)vai(i)}));
-$('.car-seta.ant',car).addEventListener('click',()=>vai(at-1));
-$('.car-seta.seg',car).addEventListener('click',()=>vai(at+1));
+$('.car-seta.ant').addEventListener('click',()=>vai(at-1));
+$('.car-seta.seg').addEventListener('click',()=>vai(at+1));
 let x0=null;car.addEventListener('pointerdown',e=>x0=e.clientX);
 car.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)vai(at+(dx<0?1:-1))});
 addEventListener('resize',()=>vai(at));

@@ -15,8 +15,8 @@
 <link rel="icon" href="img/logo-hm.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BarlowCondensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/site.css?v=4">
-<link rel="stylesheet" href="servicos/servico.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="servicos/servico.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"HM Serviços","alternateName":"HM Desmatações","description":"Limpeza de terrenos, abate e poda de árvores em altura, trituração de cepos, terraplanagem e transporte de sobrantes.","telephone":"+351926898369","email":"hmdesmatacoes@hotmail.com","address":{"@type":"PostalAddress","streetAddress":"Casais das Boiças","addressLocality":"Alcoentre","postalCode":"2065-101","addressCountry":"PT"},"areaServed":"Portugal Continental","sameAs":["https://www.facebook.com/HM.Desmatacoes/","https://www.instagram.com/hm.desmatacoes/"],"image":"img/poste-corda.webp","openingHours":"Mo-Su 00:00-23:59"}
 </script>
@@ -28,7 +28,7 @@
   <div class="topo-in">
     <a href="#inicio" class="marca" aria-label="HM Serviços, início"><img src="img/logo-hm-branco.svg" alt="" width="40" height="40"><span>HM Serviços</span></a>
     <nav class="topo-links" aria-label="Menu principal">
-      <a href="#trabalho">Trabalho</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a>
+      <a href="#carrossel">Trabalho</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a>
     </nav>
     <div class="topo-acoes">
       <a class="topo-tel" href="tel:+351926898369" data-cta="topo-ligar">926 898 369</a>
@@ -49,7 +49,7 @@
       <p class="hero-sub">Limpamos terrenos, cortamos e podamos árvores em altura e levamos tudo no fim. Uma só equipa, do primeiro corte ao último camião.</p>
       <div class="hero-ctas">
         <a class="btn btn-wa" href="https://wa.me/351926898369?text=Ol%C3%A1%2C%20gostava%20de%20pedir%20um%20or%C3%A7amento%20para%20limpar%20o%20meu%20terreno." data-cta="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento grátis</a>
-        <a class="btn btn-linha" href="#trabalho">Ver o trabalho</a>
+        <a class="btn btn-linha" href="#carrossel">Ver o trabalho</a>
       </div>
       <p class="hero-nota">Mande fotografias do terreno e respondemos com o orçamento.</p>
     </div>
@@ -62,28 +62,12 @@
     <nav class="sv-botoes" aria-label="Serviços da HM">
         <a class="sv-botao" href="servicos/limpeza-de-terrenos/"><img src="img/icones/limpeza-de-terrenos.png" alt="" width="72" height="72" loading="lazy"><b>Limpeza de terrenos</b><span class="sv-seta" aria-hidden="true">→</span></a>
         <a class="sv-botao" href="servicos/abate-de-arvores/"><img src="img/icones/abate-de-arvores.png" alt="" width="72" height="72" loading="lazy"><b>Abate de árvores</b><span class="sv-seta" aria-hidden="true">→</span></a>
+        <a class="sv-botao" href="servicos/poda-em-altura/"><img src="img/icones/poda-em-altura.png" alt="" width="72" height="72" loading="lazy"><b>Poda em altura</b><span class="sv-seta" aria-hidden="true">→</span></a>
         <a class="sv-botao" href="servicos/trituracao-de-cepos/"><img src="img/icones/trituracao-de-cepos.png" alt="" width="72" height="72" loading="lazy"><b>Trituração de cepos</b><span class="sv-seta" aria-hidden="true">→</span></a>
         <a class="sv-botao" href="servicos/transporte-de-sobrantes/"><img src="img/icones/transporte-de-sobrantes.png" alt="" width="72" height="72" loading="lazy"><b>Transporte de sobrantes</b><span class="sv-seta" aria-hidden="true">→</span></a>
         <a class="sv-botao" href="servicos/residuos-verdes/"><img src="img/icones/residuos-verdes.png" alt="" width="72" height="72" loading="lazy"><b>Resíduos verdes</b><span class="sv-seta" aria-hidden="true">→</span></a>
     </nav>
-    <p class="sv-tambem">Também fazemos <b>poda em altura</b> e <b>terraplanagem</b>. <a href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento." data-cta="servicos" target="_blank" rel="noopener">Pergunte-nos no WhatsApp →</a></p>
-  </section>
-
-  <!-- 2. PROVA: o trabalho fala antes de nós -->
-  <section id="trabalho" class="claro">
-    <div class="cab">
-      <div><p class="eti">Trabalho real</p><h2>O trabalho fala antes de nós.</h2></div>
-      <p class="cab-sub">O mesmo lote, antes e depois da HM. Arraste a linha para comparar.</p>
-    </div>
-    <div class="mosaico">
-      <div class="ad-comparar ad-grande" id="comparar" style="--x:50%">
-        <img src="img/lote-depois.webp" alt="Lote junto a moradias depois da limpeza da HM" loading="lazy">
-        <div class="ad-antes"><img src="img/lote-antes.webp" alt="O mesmo lote cheio de mato alto antes da limpeza" loading="lazy"></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Mostrar mais do antes ou do depois" id="comparar-r">
-        <span class="ad-pega" aria-hidden="true"></span>
-        <span class="ad-et a">Antes</span><span class="ad-et d">Depois</span><span class="ad-dica">Arraste para comparar</span>
-      </div>
-    </div>
+    <p class="sv-tambem">Também fazemos <b>terraplanagem</b>. <a href="https://wa.me/351926898369?text=Ol%C3%A1%20HM%2C%20queria%20um%20or%C3%A7amento%20de%20terraplanagem." data-cta="servicos" target="_blank" rel="noopener">Pergunte-nos no WhatsApp →</a></p>
   </section>
 
   <!-- 3. CARROSSEL: o reel dos trabalhos + um cartão por trabalho -->
@@ -107,9 +91,13 @@
         <article class="car-c"><img src="img/escavadora-vertical-800.webp" alt="Escavadora da HM num terreno" loading="lazy"><div class="car-leg"><b>Nivelamos</b><span>Terraplanagem e preparação</span></div></article>
         <article class="car-c"><img src="img/tronco-grua-800.webp" alt="Tronco carregado no camião da HM com a grua" loading="lazy"><div class="car-leg"><b>Transportamos</b><span>Levamos os sobrantes</span></div></article>
       </div>
-      <button class="car-seta ant" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="car-seta seg" type="button" aria-label="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="car-pontos" role="tablist"></div>
+      <div class="car-pontos" role="tablist" hidden></div>
+    </div>
+    <div class="car-barra" aria-label="Controlos do carrossel">
+      <button class="car-seta ant" type="button" aria-label="Cartão anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="car-conta"><b id="car-n">01</b> / <span id="car-t">07</span></span>
+      <button class="car-seta seg" type="button" aria-label="Cartão seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="car-prog" aria-hidden="true"><i id="car-p"></i></span>
     </div>
   </section>
 
@@ -202,6 +190,7 @@
       <h3>Serviços</h3>
       <a href="servicos/limpeza-de-terrenos/">Limpeza de terrenos</a>
       <a href="servicos/abate-de-arvores/">Abate de árvores</a>
+      <a href="servicos/poda-em-altura/">Poda em altura</a>
       <a href="servicos/trituracao-de-cepos/">Trituração de cepos</a>
       <a href="servicos/transporte-de-sobrantes/">Transporte de sobrantes</a>
       <a href="servicos/residuos-verdes/">Resíduos verdes</a>
@@ -234,7 +223,7 @@
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a12 12 0 0 1-4.7-4.1c-.4-.5-1-1.6-1-2.6s.6-1.6.8-1.8.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a8 8 0 0 0 1.5 1.9 7 7 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.6 2.6 0 0 1-.1 1.5z"/></symbol></svg>
-<script src="js/site.js?v=4" defer></script>
-<script src="js/fundo.js?v=1" defer></script>
+<script src="js/site.js?v=5" defer></script>
+<script src="js/fundo.js?v=3" defer></script>
 </body>
 </html>

@@ -3,12 +3,16 @@
 // Fundo interativo da HM (9/12/2026): o mato no fundo das secções escuras abana ao vento; o rato/dedo corta-o
 // (as aparas saltam) e volta a crescer. Nas secções com grelha, uma luz laranja segue o rato.
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const fino=matchMedia('(pointer:fine)').matches;
+const fino=matchMedia('(pointer:fine)').matches&&!/[?&]toque=1/.test(location.search);
 
 /* ---------- luz laranja na grelha ---------- */
 document.querySelectorAll('.grelha-fundo').forEach(s=>{
+  const lz=document.createElement('div');lz.className='luz-grelha';lz.setAttribute('aria-hidden','true');s.prepend(lz);
   s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');s.classList.add('luz')},{passive:true});
-  s.addEventListener('pointerleave',()=>s.classList.remove('luz'));
+  s.addEventListener('pointerleave',()=>{if(fino)s.classList.remove('luz')});
+  if(!fino){let vis=false,t0=0;const anda=t=>{if(!vis)return;if(!t0)t0=t;const k=(t-t0)/1000,w=s.offsetWidth,h=s.offsetHeight;
+      s.style.setProperty('--mx',(w*(.5+.38*Math.sin(k*.55)))+'px');s.style.setProperty('--my',(h*(.45+.3*Math.sin(k*.9+1)))+'px');requestAnimationFrame(anda)};
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;s.classList.toggle('luz',vis);if(vis){t0=0;requestAnimationFrame(anda)}},{threshold:.2}).observe(s)}
 });
 
 /* ---------- mato vivo ---------- */
@@ -21,6 +25,7 @@ secs.forEach((sec,si)=>{
   const c={sec,cv,ctx:cv.getContext('2d'),w:0,h:0,folhas:[],aparas:[],vis:false,px:-999,py:-999,vx:0,ultimo:0,dica:si===0};
   campos.push(c);medir(c);
   new IntersectionObserver(es=>{c.vis=es[0].isIntersecting;if(c.vis)arranca()},{rootMargin:'100px'}).observe(cv);
+  if(!fino)new IntersectionObserver(es=>{if(es[0].isIntersecting&&!c.passou){c.passou=true;c.roca=performance.now()}if(!es[0].isIntersecting)c.passou=false},{threshold:.9}).observe(cv);
   const mexe=(x,y)=>{const r=cv.getBoundingClientRect();const nx=x-r.left,ny=y-r.top;c.vx=nx-c.px;c.px=nx;c.py=ny;c.ultimo=performance.now()};
   sec.addEventListener('pointermove',e=>mexe(e.clientX,e.clientY),{passive:true});
   sec.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mexe(t.clientX,t.clientY)},{passive:true});
@@ -42,6 +47,7 @@ function passo(t){
 }
 function desenha(c,t){
   const g=c.ctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,c.w,c.h);
+  if(c.roca){const k=(performance.now()-c.roca)/2600;if(k>1)c.roca=0;else{const nx=-40+k*(c.w+80);c.vx=nx-c.px;c.px=nx;c.py=c.h*.62;c.ultimo=performance.now()}}
   const ativo=performance.now()-c.ultimo<120,rap=Math.min(Math.abs(c.vx),40);
   const vento=Math.sin(t*.7)*.5+Math.sin(t*1.9)*.25;
   g.lineCap='round';
@@ -63,3 +69,12 @@ function desenha(c,t){
   if(c.aparas.length>260)c.aparas.splice(0,c.aparas.length-260);
 }
 })();
+/* topo em ilha: pílula laranja na secção atual + progresso da página (funciona com e sem movimento reduzido) */
+(()=>{const links=[...document.querySelectorAll('.topo-links a')].filter(a=>{const id=(a.getAttribute('href')||'').split('#')[1];return id&&document.getElementById(id)&&!a.getAttribute('href').startsWith('../')});
+const nav=document.querySelector('.topo-links'),topo=document.getElementById('topo');if(!nav||!topo)return;
+const ind=document.createElement('span');ind.className='topo-ind';nav.prepend(ind);
+const prog=document.createElement('span');prog.className='topo-prog';topo.querySelector('.topo-in').appendChild(prog);
+const marca=a=>{links.forEach(l=>l.classList.toggle('atual',l===a));if(!a){ind.style.opacity=0;return}ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';ind.style.opacity=1};
+let pf=0;addEventListener('scroll',()=>{if(pf)return;pf=requestAnimationFrame(()=>{pf=0;const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+  topo.classList.toggle('cheio',scrollY>40);let at=null;for(const a of links){const s=document.getElementById(a.getAttribute('href').split('#')[1]);const r=s.getBoundingClientRect();if(r.top<innerHeight*.45&&r.bottom>innerHeight*.45)at=a}marca(at)})},{passive:true});
+addEventListener('resize',()=>marca(links.find(l=>l.classList.contains('atual'))));})();

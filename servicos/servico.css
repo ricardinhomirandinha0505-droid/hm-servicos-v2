@@ -33,11 +33,11 @@
 .sv-prova figcaption::before{content:'';display:inline-block;width:16px;height:2px;background:var(--or);margin-right:8px;vertical-align:4px}
 
 /* botões dos serviços (ícones da capa do Facebook) */
-.sv-botoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:48px}
+.sv-botoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
 .sv-botao{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:26px 22px 24px;border:1.5px solid #2e2e2b;border-radius:12px;background:#161615;text-decoration:none;color:var(--br);
   transition:transform .35s var(--e),border-color .3s,background .3s,box-shadow .35s}
 .sv-botao img{width:64px;height:64px;transition:transform .45s var(--e)}
-.sv-botao b{font:800 24px/1.05 var(--fc);text-transform:uppercase;max-width:9ch}
+.sv-botao b{font:800 26px/1.05 var(--fc);text-transform:uppercase;max-width:12ch}
 .sv-seta{position:absolute;right:20px;bottom:22px;font:700 22px/1 var(--fb);color:var(--or);transform:translateX(-6px);opacity:.5;transition:transform .35s var(--e),opacity .3s}
 .sv-botao:hover,.sv-botao:focus-visible{transform:translateY(-6px);border-color:var(--or);background:#1d1a17;box-shadow:0 18px 40px rgba(252,114,0,.16);outline:none}
 .sv-botao:hover img{transform:scale(1.1) rotate(-4deg)}
@@ -61,3 +61,20 @@
   .sv-botao{padding:20px 16px}
   .sv-botao b{font-size:20px}
 }
+
+/* botões vivos: uma onda passa pelos 5 de 6 em 6 s (ícone salta, borda acende, seta empurra); também no telemóvel */
+.sv-botao{overflow:hidden;isolation:isolate}
+.sv-botao::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:2px;z-index:-1;
+  background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--or) 82%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;animation:sv-borda 6s linear infinite;animation-delay:calc(var(--i,0)*.35s)}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes sv-borda{0%{--ang:0deg;opacity:0}4%{opacity:1}22%{--ang:360deg;opacity:1}28%,100%{--ang:360deg;opacity:0}}
+.sv-botao img{animation:sv-icone 6s cubic-bezier(.3,1.6,.5,1) infinite;animation-delay:calc(var(--i,0)*.35s);transform-origin:50% 80%}
+@keyframes sv-icone{0%,100%{transform:none}4%{transform:translateY(-10px) rotate(-8deg) scale(1.12)}9%{transform:translateY(0) rotate(5deg)}13%{transform:rotate(-2deg)}17%{transform:none}}
+.sv-seta{animation:sv-seta 6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s + .2s)}
+@keyframes sv-seta{0%,100%{transform:translateX(-6px);opacity:.5}6%{transform:translateX(4px);opacity:1}14%{transform:translateX(-6px);opacity:.5}}
+.sv-botao:nth-child(1){--i:0}.sv-botao:nth-child(2){--i:1}.sv-botao:nth-child(3){--i:2}.sv-botao:nth-child(4){--i:3}.sv-botao:nth-child(5){--i:4}.sv-botao:nth-child(6){--i:5}
+.sv-botao:hover img,.sv-botao:hover::before,.sv-botao:hover .sv-seta{animation-play-state:paused}
+.sv-botao:active{transform:scale(.97);border-color:var(--or)}
+@media (prefers-reduced-motion:reduce){.sv-botao img,.sv-botao::before,.sv-seta{animation:none}}

@@ -1,78 +1,557 @@
 [
-{
- "slug": "limpeza-de-terrenos",
- "nome": "Limpeza de terrenos",
- "curto": "Limpeza de terrenos",
- "pergunta": ["a limpeza", "de terrenos?"],
- "titulo": ["Terreno limpo,", "sem dores de cabeça."],
- "sub": "Cortamos o mato, as silvas e a erva alta, abrimos as faixas de gestão de combustível e levamos o que sobra. O seu terreno fica pronto para usar, vender ou construir.",
- "hero": "mato-alto-pc",
- "oque": ["Limpar um terreno é tirar dele tudo o que cresceu sem controlo: mato, silvas, canas, erva alta e ramos caídos. Um terreno sujo é um risco de incêndio, esconde bichos e tira valor à propriedade.", "Em espaços rurais, a lei obriga a manter limpa uma faixa à volta das casas. Nós tratamos disso: vemos o terreno, cortamos à roçadora ou à máquina, conforme o tamanho, e deixamos o chão limpo."],
- "inclui": [["Corte de mato e silvas", "À roçadora nos sítios apertados, à máquina nos terrenos grandes."], ["Faixas de gestão de combustível", "A faixa à volta das casas, como a lei pede para os espaços rurais."], ["Limpeza de lotes e quintais", "Lotes urbanos e quintais prontos para vender ou construir."], ["Desbaste de árvores", "Tiramos ramos baixos e árvores a mais para o fogo não subir."], ["Recolha dos sobrantes", "Ramos e mato triturados no local ou levados no camião."], ["Terreno nivelado", "Se for preciso, preparamos o terreno com a escavadora."]],
- "passos": [["Cortamos o mato", "Silvas, mato e erva alta cortados à roçadora e à máquina.", "rocadora"], ["Abrimos a faixa", "A faixa à volta das casas, como a lei pede.", "campo-antes"], ["Juntamos os restos", "Ramos e mato triturados ou levados no camião.", "mato-cortado-pc"], ["Terreno limpo", "Pronto para usar, vender ou construir.", "campo-depois"]],
- "prova": [["lote-antes", "Lote antes da limpeza"], ["lote-depois", "O mesmo lote depois"], ["campo-depois", "Terreno limpo"]],
- "faq": [["Quanto custa limpar um terreno?", "Depende do tamanho, do tipo de mato e do acesso. Mande fotografias pelo WhatsApp e damos o orçamento, sem custo."], ["Sou obrigado a limpar o meu terreno?", "Em espaços rurais, a lei obriga a manter limpa uma faixa à volta das casas e há coimas para quem não cumpre. A sua câmara diz-lhe os prazos deste ano."], ["Levam o mato cortado?", "Sim. Trituramos no local ou levamos no camião. O terreno fica limpo."], ["Fazem terrenos grandes?", "Sim, de quintais a terrenos com vários hectares."]],
- "wa": "Olá HM, queria um orçamento para limpar um terreno."
-},
-{
- "slug": "abate-de-arvores",
- "nome": "Abate de árvores",
- "curto": "Abate de árvores",
- "pergunta": ["o abate", "de árvores?"],
- "titulo": ["A árvore sai.", "A casa fica intacta."],
- "sub": "Abatemos árvores no chão e em altura. Junto a casas, muros e fios subimos presos por cordas, cortamos por partes e baixamos tudo à corda.",
- "hero": "pinheiro-alto",
- "oque": ["Abater uma árvore é cortá-la de forma controlada, sem estragar o que está à volta. Num terreno aberto, a árvore cai inteira para o lado escolhido.", "Quando está junto a uma casa, a um muro ou aos fios, não há espaço para cair. Aí o arborista sobe preso por cordas, corta a árvore de cima para baixo, por partes, e cada pedaço desce à corda. Também fazemos poda em altura, onde a máquina não chega."],
- "inclui": [["Abate controlado", "A árvore cai para o lado escolhido, num terreno aberto."], ["Abate por partes", "Junto a casas e fios, cortada de cima para baixo e baixada à corda."], ["Poda em altura", "Por cordas, em pinheiros, eucaliptos e palmeiras."], ["Avaliação da árvore", "Vemos se a árvore está em risco e o que é preciso fazer. É gratuita."], ["Corte do tronco", "No chão, o tronco é cortado em pedaços e arrumado."], ["Limpeza no fim", "Ramos triturados ou levados e cepo tratado, se quiser."]],
- "passos": [["Avaliamos a árvore", "Vemos a árvore, o espaço à volta e por onde pode cair.", "pinheiro-alto"], ["Subimos por cordas", "Junto a casas, cortamos de cima para baixo, por partes.", "poste-corda"], ["Baixamos à corda", "Cada pedaço desce controlado. Nada cai no telhado.", "palmeira-altura"], ["Cortamos o tronco", "No chão, o tronco é cortado e arrumado.", "motosserra-tronco"]],
- "gopro": true,
- "prova": [["pinheiro-alto", "Pinheiro em altura"], ["palmeira-altura", "Palmeira por cordas"], ["motosserra-tronco", "Tronco cortado no chão"]],
- "faq": [["Abatem árvores junto a casas?", "Sim. Subimos presos por cordas, cortamos por partes e baixamos tudo à corda. Nada cai em cima do telhado, do muro ou dos fios."], ["A avaliação da árvore é paga?", "Não, a avaliação é gratuita. Diga-nos onde fica e mande uma fotografia."], ["Fazem só poda?", "Sim, fazemos poda em altura por cordas, onde a máquina não chega."], ["Levam os troncos e os ramos?", "Sim. Cortamos, trituramos e levamos no camião."]],
- "wa": "Olá HM, queria um orçamento para abater uma árvore."
-},
-{
- "slug": "trituracao-de-cepos",
- "nome": "Trituração de cepos",
- "curto": "Trituração de cepos",
- "pergunta": ["a trituração", "de cepos?"],
- "titulo": ["O cepo sai.", "O chão fica livre."],
- "sub": "Depois do abate fica o cepo, que estorva e volta a rebentar. Trituramos ou arrancamos o cepo e desfazemos os ramos em aparas.",
- "hero": "motosserra-tronco",
- "oque": ["O cepo é o que fica no chão depois de cortar uma árvore: a base do tronco e as raízes. Estorva quem quer usar o terreno, faz tropeçar, atrai pragas e em muitas árvores volta a rebentar.", "Triturar é desfazer o cepo em aparas, até abaixo do nível do chão. Onde faz mais sentido, arrancamos o cepo com a máquina. Os ramos também passam no triturador e ocupam muito menos."],
- "inclui": [["Trituração de cepos", "O cepo desfeito em aparas, abaixo do nível do chão."], ["Arranque com máquina", "Quando o sítio pede, o cepo sai inteiro com a escavadora."], ["Trituração de ramos", "Os ramos passam no triturador e ocupam muito menos."], ["Chão nivelado", "O buraco é tapado e o chão fica pronto a usar."]],
- "passos": [["O cepo fica", "Depois do abate, o cepo fica e volta a rebentar.", "motosserra-tronco"], ["Trituramos ou arrancamos", "Conforme o sítio, desfeito no local ou tirado à máquina.", "escavadora-vertical"], ["Ramos em aparas", "Os ramos passam no triturador e ocupam muito menos.", "pinheiro-topo"], ["Chão livre", "Pronto para relva, horta ou construção.", "campo-depois"]],
- "prova": [["pinheiro-topo", "Ramos no chão, antes de triturar"], ["escavadora-vertical", "Máquina no terreno"], ["campo-depois", "Chão livre"]],
- "faq": [["Vale a pena tirar o cepo?", "Se quer usar o terreno, sim. O cepo estorva, atrai pragas e em muitas árvores volta a rebentar."], ["Trituram cepos de árvores que não foram vocês a cortar?", "Sim. Mande uma fotografia do cepo e diga-nos onde fica."], ["O que fazem às aparas?", "Podem ficar no terreno, a cobrir o chão, ou levamos no camião."]],
- "wa": "Olá HM, queria um orçamento para triturar cepos."
-},
-{
- "slug": "transporte-de-sobrantes",
- "nome": "Transporte de sobrantes",
- "curto": "Transporte de sobrantes",
- "pergunta": ["o transporte", "de sobrantes?"],
- "titulo": ["Fica o terreno.", "O resto vai connosco."],
- "sub": "Troncos, ramos e aparas carregados com a grua e levados no nosso camião. Quando saímos, não fica nada para trás.",
- "hero": "tronco-grua",
- "oque": ["Sobrantes são o que sobra de uma limpeza ou de um abate: troncos, ramos, folhas e aparas. Deixados no terreno, são combustível para um incêndio e estorvam.", "Nós carregamos tudo com a grua, até os troncos mais pesados, e levamos no nosso camião. Não tem de alugar contentores nem andar com reboques."],
- "inclui": [["Carga com grua", "Troncos pesados levantados sem estragar o terreno."], ["Camião próprio", "Levamos tudo, sem contentores alugados."], ["Ramos e aparas", "Recolhidos depois da limpeza ou do abate."], ["Terreno limpo no fim", "Quando saímos, não fica nada para trás."]],
- "passos": [["Carregamos tudo", "Troncos, ramos e aparas vão para o camião com a grua.", "tronco-grua"], ["Sem estragar o terreno", "A máquina trabalha sem deixar o chão desfeito.", "escavadora-obra"], ["Não fica nada", "Saímos e o terreno fica limpo.", "lote-depois"]],
- "prova": [["tronco-grua", "Tronco carregado com a grua"], ["escavadora-obra", "Máquina no terreno"], ["lote-depois", "Terreno sem sobrantes"]],
- "faq": [["Levam só os sobrantes, sem fazer a limpeza?", "Sim. Mande fotografias do que há para levar e onde fica."], ["Têm grua para troncos grandes?", "Sim, o camião tem grua para os troncos pesados."], ["Para onde vão os sobrantes?", "Para valorização dos resíduos verdes. Não ficam no terreno."]],
- "wa": "Olá HM, queria um orçamento para levar sobrantes de um terreno."
-},
-{
- "slug": "residuos-verdes",
- "nome": "Gestão e valorização de resíduos verdes",
- "curto": "Resíduos verdes",
- "pergunta": ["a valorização", "de resíduos verdes?"],
- "titulo": ["O que sobra", "ainda tem valor."],
- "sub": "Ramos, folhas, troncos e aparas não são lixo. Separamos o que sai de cada trabalho e encaminhamos para valorização.",
- "hero": "pinheiro-topo",
- "oque": ["Resíduos verdes são os restos das plantas: ramos, folhas, troncos, cepos e aparas. Quando são queimados ou deixados no terreno, perdem-se e criam risco de incêndio.", "Valorizar é dar-lhes um novo uso. Separamos a madeira dos ramos e das folhas, trituramos o que deve ser triturado e encaminhamos para valorização. Cuidamos da natureza e o seu terreno fica limpo."],
- "inclui": [["Separação", "Madeira para um lado, ramos e folhas para o outro."], ["Trituração", "Ramos desfeitos em aparas, que ocupam muito menos."], ["Encaminhamento", "Os resíduos seguem para valorização, não ficam no terreno."], ["Sem queimadas", "O seu terreno fica limpo sem ter de queimar nada."]],
- "passos": [["Tem valor", "Ramos, folhas e troncos são resíduos verdes.", "pinheiro-topo"], ["Separamos", "Madeira para um lado, ramos e folhas para o outro.", "motosserra-tronco"], ["Valorizamos", "Seguem para valorização. Não ficam no terreno.", "tronco-grua"]],
- "prova": [["pinheiro-topo", "Ramos depois do abate"], ["motosserra-tronco", "Madeira separada"], ["tronco-grua", "A caminho da valorização"]],
- "faq": [["Posso queimar os restos da limpeza?", "As queimadas têm regras e há alturas em que são proibidas. Connosco não precisa: levamos tudo."], ["Isto custa mais?", "Faz parte do trabalho. O orçamento já inclui o destino dos sobrantes."], ["Recebem resíduos verdes de outros trabalhos?", "Pergunte-nos pelo WhatsApp e dizemos se dá."]],
- "wa": "Olá HM, queria saber mais sobre a recolha de resíduos verdes."
-}
+ {
+  "slug": "limpeza-de-terrenos",
+  "nome": "Limpeza de terrenos",
+  "curto": "Limpeza de terrenos",
+  "pergunta": [
+   "a limpeza",
+   "de terrenos?"
+  ],
+  "titulo": [
+   "Terreno limpo,",
+   "sem dores de cabeça."
+  ],
+  "sub": "Cortamos o mato, as silvas e a erva alta, abrimos as faixas de gestão de combustível e levamos o que sobra. O seu terreno fica pronto para usar, vender ou construir.",
+  "hero": "mato-alto-pc",
+  "oque": [
+   "Limpar um terreno é tirar dele tudo o que cresceu sem controlo: mato, silvas, canas, erva alta e ramos caídos. Um terreno sujo é um risco de incêndio, esconde bichos e tira valor à propriedade.",
+   "Em espaços rurais, a lei obriga a manter limpa uma faixa à volta das casas. Nós tratamos disso: vemos o terreno, cortamos à roçadora ou à máquina, conforme o tamanho, e deixamos o chão limpo."
+  ],
+  "inclui": [
+   [
+    "Corte de mato e silvas",
+    "À roçadora nos sítios apertados, à máquina nos terrenos grandes."
+   ],
+   [
+    "Faixas de gestão de combustível",
+    "A faixa à volta das casas, como a lei pede para os espaços rurais."
+   ],
+   [
+    "Limpeza de lotes e quintais",
+    "Lotes urbanos e quintais prontos para vender ou construir."
+   ],
+   [
+    "Desbaste de árvores",
+    "Tiramos ramos baixos e árvores a mais para o fogo não subir."
+   ],
+   [
+    "Recolha dos sobrantes",
+    "Ramos e mato triturados no local ou levados no camião."
+   ],
+   [
+    "Terreno nivelado",
+    "Se for preciso, preparamos o terreno com a escavadora."
+   ]
+  ],
+  "passos": [
+   [
+    "Cortamos o mato",
+    "Silvas, mato e erva alta cortados à roçadora e à máquina.",
+    "rocadora"
+   ],
+   [
+    "Abrimos a faixa",
+    "A faixa à volta das casas, como a lei pede.",
+    "campo-antes"
+   ],
+   [
+    "Juntamos os restos",
+    "Ramos e mato triturados ou levados no camião.",
+    "mato-cortado-pc"
+   ],
+   [
+    "Terreno limpo",
+    "Pronto para usar, vender ou construir.",
+    "campo-depois"
+   ]
+  ],
+  "prova": [
+   [
+    "lote-antes",
+    "Lote antes da limpeza"
+   ],
+   [
+    "lote-depois",
+    "O mesmo lote depois"
+   ],
+   [
+    "campo-depois",
+    "Terreno limpo"
+   ]
+  ],
+  "faq": [
+   [
+    "Quanto custa limpar um terreno?",
+    "Depende do tamanho, do tipo de mato e do acesso. Mande fotografias pelo WhatsApp e damos o orçamento, sem custo."
+   ],
+   [
+    "Sou obrigado a limpar o meu terreno?",
+    "Em espaços rurais, a lei obriga a manter limpa uma faixa à volta das casas e há coimas para quem não cumpre. A sua câmara diz-lhe os prazos deste ano."
+   ],
+   [
+    "Levam o mato cortado?",
+    "Sim. Trituramos no local ou levamos no camião. O terreno fica limpo."
+   ],
+   [
+    "Fazem terrenos grandes?",
+    "Sim, de quintais a terrenos com vários hectares."
+   ]
+  ],
+  "wa": "Olá HM, queria um orçamento para limpar um terreno."
+ },
+ {
+  "slug": "abate-de-arvores",
+  "nome": "Abate de árvores",
+  "curto": "Abate de árvores",
+  "pergunta": [
+   "o abate",
+   "de árvores?"
+  ],
+  "titulo": [
+   "A árvore sai.",
+   "A casa fica intacta."
+  ],
+  "sub": "Abatemos árvores no chão e em altura. Junto a casas, muros e fios subimos presos por cordas, cortamos por partes e baixamos tudo à corda.",
+  "hero": "pinheiro-alto",
+  "oque": [
+   "Abater uma árvore é cortá-la de forma controlada, sem estragar o que está à volta. Num terreno aberto, a árvore cai inteira para o lado escolhido.",
+   "Quando está junto a uma casa, a um muro ou aos fios, não há espaço para cair. Aí o arborista sobe preso por cordas, corta a árvore de cima para baixo, por partes, e cada pedaço desce à corda. Também fazemos poda em altura, onde a máquina não chega."
+  ],
+  "inclui": [
+   [
+    "Abate controlado",
+    "A árvore cai para o lado escolhido, num terreno aberto."
+   ],
+   [
+    "Abate por partes",
+    "Junto a casas e fios, cortada de cima para baixo e baixada à corda."
+   ],
+   [
+    "Poda em altura",
+    "Por cordas, em pinheiros, eucaliptos e palmeiras."
+   ],
+   [
+    "Avaliação da árvore",
+    "Vemos se a árvore está em risco e o que é preciso fazer. É gratuita."
+   ],
+   [
+    "Corte do tronco",
+    "No chão, o tronco é cortado em pedaços e arrumado."
+   ],
+   [
+    "Limpeza no fim",
+    "Ramos triturados ou levados e cepo tratado, se quiser."
+   ]
+  ],
+  "passos": [
+   [
+    "Avaliamos a árvore",
+    "Vemos a árvore, o espaço à volta e por onde pode cair.",
+    "pinheiro-alto"
+   ],
+   [
+    "Subimos por cordas",
+    "Junto a casas, cortamos de cima para baixo, por partes.",
+    "poste-corda"
+   ],
+   [
+    "Baixamos à corda",
+    "Cada pedaço desce controlado. Nada cai no telhado.",
+    "palmeira-altura"
+   ],
+   [
+    "Cortamos o tronco",
+    "No chão, o tronco é cortado e arrumado.",
+    "motosserra-tronco"
+   ]
+  ],
+  "gopro": true,
+  "prova": [
+   [
+    "pinheiro-alto",
+    "Pinheiro em altura"
+   ],
+   [
+    "palmeira-altura",
+    "Palmeira por cordas"
+   ],
+   [
+    "motosserra-tronco",
+    "Tronco cortado no chão"
+   ]
+  ],
+  "faq": [
+   [
+    "Abatem árvores junto a casas?",
+    "Sim. Subimos presos por cordas, cortamos por partes e baixamos tudo à corda. Nada cai em cima do telhado, do muro ou dos fios."
+   ],
+   [
+    "A avaliação da árvore é paga?",
+    "Não, a avaliação é gratuita. Diga-nos onde fica e mande uma fotografia."
+   ],
+   [
+    "Fazem só poda?",
+    "Sim, fazemos poda em altura por cordas, onde a máquina não chega."
+   ],
+   [
+    "Levam os troncos e os ramos?",
+    "Sim. Cortamos, trituramos e levamos no camião."
+   ]
+  ],
+  "wa": "Olá HM, queria um orçamento para abater uma árvore."
+ },
+ {
+  "slug": "poda-em-altura",
+  "nome": "Poda em altura",
+  "curto": "Poda em altura",
+  "pergunta": [
+   "a poda",
+   "em altura?"
+  ],
+  "titulo": [
+   "A árvore fica.",
+   "Mais leve e segura."
+  ],
+  "sub": "Podamos árvores e palmeiras em altura, presos por cordas, onde a máquina não chega. Tiramos os ramos que pesam, os secos e os que tocam na casa ou nos fios.",
+  "hero": "palmeira-altura",
+  "oque": [
+   "Podar é cortar só os ramos que fazem mal à árvore ou ao que está à volta: os secos, os que pesam demais, os que batem no telhado ou nos fios. A árvore fica, mais leve e mais segura.",
+   "Nas árvores altas e nas palmeiras, o arborista sobe preso por cordas. Assim chega a qualquer ramo sem máquinas pesadas e sem estragar o jardim. Os ramos descem controlados e no fim levamos tudo."
+  ],
+  "inclui": [
+   [
+    "Poda de árvores altas",
+    "Pinheiros, eucaliptos e outras árvores, por cordas."
+   ],
+   [
+    "Poda de palmeiras",
+    "Folhas secas e cachos tirados em altura."
+   ],
+   [
+    "Ramos junto a casas e fios",
+    "Cortados e baixados à corda, sem estragar nada."
+   ],
+   [
+    "Ramos secos e partidos",
+    "Tirados antes de caírem sozinhos."
+   ],
+   [
+    "Sem máquinas pesadas",
+    "O arborista sobe e o jardim fica intacto."
+   ],
+   [
+    "Limpeza no fim",
+    "Ramos triturados ou levados no camião."
+   ]
+  ],
+  "passos": [
+   [
+    "Vemos a árvore",
+    "Que ramos pesam, estão secos ou tocam na casa.",
+    "pinheiro-alto"
+   ],
+   [
+    "Subimos por cordas",
+    "O arborista chega onde a máquina não chega.",
+    "palmeira-perto"
+   ],
+   [
+    "Cortamos só o que é preciso",
+    "A árvore fica, mais leve e mais segura.",
+    "palmeira-altura"
+   ],
+   [
+    "Levamos os ramos",
+    "Triturados ou levados. Fica tudo limpo.",
+    "pinheiro-topo"
+   ]
+  ],
+  "prova": [
+   [
+    "palmeira-perto",
+    "Palmeira por cordas"
+   ],
+   [
+    "palmeira-altura",
+    "Poda em altura"
+   ],
+   [
+    "pinheiro-alto",
+    "Pinheiro em altura"
+   ]
+  ],
+  "faq": [
+   [
+    "Qual é a diferença entre poda e abate?",
+    "Na poda a árvore fica: cortamos só os ramos que fazem mal. No abate, a árvore sai."
+   ],
+   [
+    "Podam palmeiras?",
+    "Sim. Subimos por cordas e tiramos as folhas secas e os cachos."
+   ],
+   [
+    "Levam os ramos cortados?",
+    "Sim. Trituramos ou levamos no camião."
+   ],
+   [
+    "Quanto custa?",
+    "Depende da altura e do número de árvores. Mande uma fotografia pelo WhatsApp e damos o orçamento, sem custo."
+   ]
+  ],
+  "wa": "Olá HM, queria um orçamento para podar árvores."
+ },
+ {
+  "slug": "trituracao-de-cepos",
+  "nome": "Trituração de cepos",
+  "curto": "Trituração de cepos",
+  "pergunta": [
+   "a trituração",
+   "de cepos?"
+  ],
+  "titulo": [
+   "O cepo sai.",
+   "O chão fica livre."
+  ],
+  "sub": "Depois do abate fica o cepo, que estorva e volta a rebentar. Trituramos ou arrancamos o cepo e desfazemos os ramos em aparas.",
+  "hero": "motosserra-tronco",
+  "oque": [
+   "O cepo é o que fica no chão depois de cortar uma árvore: a base do tronco e as raízes. Estorva quem quer usar o terreno, faz tropeçar, atrai pragas e em muitas árvores volta a rebentar.",
+   "Triturar é desfazer o cepo em aparas, até abaixo do nível do chão. Onde faz mais sentido, arrancamos o cepo com a máquina. Os ramos também passam no triturador e ocupam muito menos."
+  ],
+  "inclui": [
+   [
+    "Trituração de cepos",
+    "O cepo desfeito em aparas, abaixo do nível do chão."
+   ],
+   [
+    "Arranque com máquina",
+    "Quando o sítio pede, o cepo sai inteiro com a escavadora."
+   ],
+   [
+    "Trituração de ramos",
+    "Os ramos passam no triturador e ocupam muito menos."
+   ],
+   [
+    "Chão nivelado",
+    "O buraco é tapado e o chão fica pronto a usar."
+   ]
+  ],
+  "passos": [
+   [
+    "O cepo fica",
+    "Depois do abate, o cepo fica e volta a rebentar.",
+    "motosserra-tronco"
+   ],
+   [
+    "Trituramos ou arrancamos",
+    "Conforme o sítio, desfeito no local ou tirado à máquina.",
+    "escavadora-vertical"
+   ],
+   [
+    "Ramos em aparas",
+    "Os ramos passam no triturador e ocupam muito menos.",
+    "pinheiro-topo"
+   ],
+   [
+    "Chão livre",
+    "Pronto para relva, horta ou construção.",
+    "campo-depois"
+   ]
+  ],
+  "prova": [
+   [
+    "pinheiro-topo",
+    "Ramos no chão, antes de triturar"
+   ],
+   [
+    "escavadora-vertical",
+    "Máquina no terreno"
+   ],
+   [
+    "campo-depois",
+    "Chão livre"
+   ]
+  ],
+  "faq": [
+   [
+    "Vale a pena tirar o cepo?",
+    "Se quer usar o terreno, sim. O cepo estorva, atrai pragas e em muitas árvores volta a rebentar."
+   ],
+   [
+    "Trituram cepos de árvores que não foram vocês a cortar?",
+    "Sim. Mande uma fotografia do cepo e diga-nos onde fica."
+   ],
+   [
+    "O que fazem às aparas?",
+    "Podem ficar no terreno, a cobrir o chão, ou levamos no camião."
+   ]
+  ],
+  "wa": "Olá HM, queria um orçamento para triturar cepos."
+ },
+ {
+  "slug": "transporte-de-sobrantes",
+  "nome": "Transporte de sobrantes",
+  "curto": "Transporte de sobrantes",
+  "pergunta": [
+   "o transporte",
+   "de sobrantes?"
+  ],
+  "titulo": [
+   "Fica o terreno.",
+   "O resto vai connosco."
+  ],
+  "sub": "Troncos, ramos e aparas carregados com a grua e levados no nosso camião. Quando saímos, não fica nada para trás.",
+  "hero": "tronco-grua",
+  "oque": [
+   "Sobrantes são o que sobra de uma limpeza ou de um abate: troncos, ramos, folhas e aparas. Deixados no terreno, são combustível para um incêndio e estorvam.",
+   "Nós carregamos tudo com a grua, até os troncos mais pesados, e levamos no nosso camião. Não tem de alugar contentores nem andar com reboques."
+  ],
+  "inclui": [
+   [
+    "Carga com grua",
+    "Troncos pesados levantados sem estragar o terreno."
+   ],
+   [
+    "Camião próprio",
+    "Levamos tudo, sem contentores alugados."
+   ],
+   [
+    "Ramos e aparas",
+    "Recolhidos depois da limpeza ou do abate."
+   ],
+   [
+    "Terreno limpo no fim",
+    "Quando saímos, não fica nada para trás."
+   ]
+  ],
+  "passos": [
+   [
+    "Carregamos tudo",
+    "Troncos, ramos e aparas vão para o camião com a grua.",
+    "tronco-grua"
+   ],
+   [
+    "Sem estragar o terreno",
+    "A máquina trabalha sem deixar o chão desfeito.",
+    "escavadora-obra"
+   ],
+   [
+    "Não fica nada",
+    "Saímos e o terreno fica limpo.",
+    "lote-depois"
+   ]
+  ],
+  "prova": [
+   [
+    "tronco-grua",
+    "Tronco carregado com a grua"
+   ],
+   [
+    "escavadora-obra",
+    "Máquina no terreno"
+   ],
+   [
+    "lote-depois",
+    "Terreno sem sobrantes"
+   ]
+  ],
+  "faq": [
+   [
+    "Levam só os sobrantes, sem fazer a limpeza?",
+    "Sim. Mande fotografias do que há para levar e onde fica."
+   ],
+   [
+    "Têm grua para troncos grandes?",
+    "Sim, o camião tem grua para os troncos pesados."
+   ],
+   [
+    "Para onde vão os sobrantes?",
+    "Para valorização dos resíduos verdes. Não ficam no terreno."
+   ]
+  ],
+  "wa": "Olá HM, queria um orçamento para levar sobrantes de um terreno."
+ },
+ {
+  "slug": "residuos-verdes",
+  "nome": "Gestão e valorização de resíduos verdes",
+  "curto": "Resíduos verdes",
+  "pergunta": [
+   "a valorização",
+   "de resíduos verdes?"
+  ],
+  "titulo": [
+   "O que sobra",
+   "ainda tem valor."
+  ],
+  "sub": "Ramos, folhas, troncos e aparas não são lixo. Separamos o que sai de cada trabalho e encaminhamos para valorização.",
+  "hero": "pinheiro-topo",
+  "oque": [
+   "Resíduos verdes são os restos das plantas: ramos, folhas, troncos, cepos e aparas. Quando são queimados ou deixados no terreno, perdem-se e criam risco de incêndio.",
+   "Valorizar é dar-lhes um novo uso. Separamos a madeira dos ramos e das folhas, trituramos o que deve ser triturado e encaminhamos para valorização. Cuidamos da natureza e o seu terreno fica limpo."
+  ],
+  "inclui": [
+   [
+    "Separação",
+    "Madeira para um lado, ramos e folhas para o outro."
+   ],
+   [
+    "Trituração",
+    "Ramos desfeitos em aparas, que ocupam muito menos."
+   ],
+   [
+    "Encaminhamento",
+    "Os resíduos seguem para valorização, não ficam no terreno."
+   ],
+   [
+    "Sem queimadas",
+    "O seu terreno fica limpo sem ter de queimar nada."
+   ]
+  ],
+  "passos": [
+   [
+    "Tem valor",
+    "Ramos, folhas e troncos são resíduos verdes.",
+    "pinheiro-topo"
+   ],
+   [
+    "Separamos",
+    "Madeira para um lado, ramos e folhas para o outro.",
+    "motosserra-tronco"
+   ],
+   [
+    "Valorizamos",
+    "Seguem para valorização. Não ficam no terreno.",
+    "tronco-grua"
+   ]
+  ],
+  "prova": [
+   [
+    "pinheiro-topo",
+    "Ramos depois do abate"
+   ],
+   [
+    "motosserra-tronco",
+    "Madeira separada"
+   ],
+   [
+    "tronco-grua",
+    "A caminho da valorização"
+   ]
+  ],
+  "faq": [
+   [
+    "Posso queimar os restos da limpeza?",
+    "As queimadas têm regras e há alturas em que são proibidas. Connosco não precisa: levamos tudo."
+   ],
+   [
+    "Isto custa mais?",
+    "Faz parte do trabalho. O orçamento já inclui o destino dos sobrantes."
+   ],
+   [
+    "Recebem resíduos verdes de outros trabalhos?",
+    "Pergunte-nos pelo WhatsApp e dizemos se dá."
+   ]
+  ],
+  "wa": "Olá HM, queria saber mais sobre a recolha de resíduos verdes."
+ }
 ]

@@ -202,7 +202,7 @@ section{padding:clamp(72px,10vw,128px) max(var(--pad),calc((100% - var(--w))/2))
 .ad-comparar.tocado .ad-dica{opacity:0}
 
 /* rodapé (inspirado no da lizsalvados, 9/12) */
-.rodape{position:relative;z-index:20;background:#0b0b0b;padding:72px max(var(--pad),calc((100% - var(--w))/2)) 110px;color:#c9c9c3;font-size:16px;border-radius:32px 32px 0 0;margin-top:-32px;box-shadow:0 -24px 60px rgba(0,0,0,.35)}
+.rodape{position:relative;z-index:20;background:#0b0b0b;padding:72px max(var(--pad),calc((100% - var(--w))/2)) 110px;color:#c9c9c3;font-size:16px;}
 .rod-grelha{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .rod-marca .marca{color:#fff;font-size:22px;margin-bottom:18px}
 .rod-marca p{margin:0 0 10px;max-width:34ch;line-height:1.6}
@@ -221,24 +221,22 @@ section{padding:clamp(72px,10vw,128px) max(var(--pad),calc((100% - var(--w))/2))
 @media (max-width:900px){.rod-grelha{grid-template-columns:1fr 1fr;gap:36px 24px}.rod-marca{grid-column:span 2}.rodape{padding-top:56px}}
 @media (max-width:520px){.rod-grelha{grid-template-columns:1fr}.rod-marca{grid-column:auto}}
 
-/* transições entre secções: cada secção entra como um cartão com sombra por cima da anterior (9/12) */
+/* transições entre secções: a secção seguinte nasce do mato (erva na sua cor a subir) + fade (9/12, v2) */
 main>section{position:relative}
-main>section+section{border-radius:32px 32px 0 0;margin-top:-32px;box-shadow:0 -22px 50px rgba(0,0,0,.22)}
-main>section.claro+section.escuro,main>section.escuro+section.escuro{box-shadow:0 -26px 60px rgba(0,0,0,.45)}
-main>section.escuro+section.claro{box-shadow:0 -26px 70px rgba(0,0,0,.55)}
-main>section::after{content:'';position:absolute;inset:auto 0 0;height:90px;pointer-events:none;border-radius:0}
-main>section.escuro::after{background:linear-gradient(0deg,rgba(0,0,0,.35),transparent)}
-main>section.claro::after{background:linear-gradient(0deg,rgba(0,0,0,.06),transparent)}
+main>section+section::before{content:'';position:absolute;left:0;right:0;top:-148px;height:150px;z-index:3;pointer-events:none;background-repeat:repeat-x;background-position:0 100%;background-size:1600px 150px}
+main>section.claro+section.claro::before,main>section.escuro+section.escuro::before{display:none}
+main>section.escuro+section.claro::before{background-image:url(../img/erva-clara.png),linear-gradient(180deg,rgba(243,241,236,0) 40%,rgba(243,241,236,.18))}
+main>section.claro+section.escuro::before{background-image:url(../img/erva-escura.png),linear-gradient(180deg,rgba(16,16,16,0) 40%,rgba(16,16,16,.2))}
 main>section>*{position:relative;z-index:1}
 
 /* fundo interativo: mato vivo (fundo.js) e luz laranja na grelha */
-canvas.mato{position:absolute!important;left:0;right:0;bottom:30px;width:100%;height:clamp(80px,11vw,150px);z-index:0!important;pointer-events:none;opacity:.9}
+canvas.mato{position:absolute!important;left:0;right:0;bottom:40px;width:100%;height:clamp(80px,11vw,150px);z-index:0!important;pointer-events:none;opacity:.9}
 .rodape canvas.mato{bottom:0;height:90px;opacity:.6}
-.grelha-fundo::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;z-index:0;border-radius:inherit;
+.grelha-fundo>.luz-grelha{position:absolute!important;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;z-index:0;border-radius:inherit;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(252,114,0,.13),transparent 65%),
     linear-gradient(rgba(252,114,0,.32) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(252,114,0,.32) 1px,transparent 1px) 0 0/64px 64px;
   -webkit-mask:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),#000 0,transparent 75%);mask:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),#000 0,transparent 75%)}
-.grelha-fundo.luz::before{opacity:1}
+.grelha-fundo.luz>.luz-grelha{opacity:1}
 main>section.escuro{padding-bottom:clamp(120px,14vw,190px)}
 
 /* 9/12: prova = só o antes/depois, em grande */
@@ -248,3 +246,42 @@ main>section.escuro{padding-bottom:clamp(120px,14vw,190px)}
 /* o cartão do carrossel não sai da sua secção */
 #carrossel{overflow:hidden}
 .car{margin-top:20px}
+
+/* carrossel: barra de controlos em pílula por baixo (como no imogrow.pt), setas bem visíveis */
+.car-barra{grid-column:2;justify-self:center;display:flex;align-items:center;gap:6px;margin-top:-6px;padding:6px;border-radius:60px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.car-barra .car-seta{position:static;width:48px;height:48px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,transform .25s var(--e)}
+.car-barra .car-seta svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.car-barra .car-seta:hover{background:var(--or);transform:scale(1.08)}
+.car-barra .car-seta:active{transform:scale(.94)}
+.car-conta{min-width:86px;text-align:center;font:600 16px/1 var(--fb);color:#b9b9b3;letter-spacing:.04em}
+.car-conta b{color:#fff;font:800 22px/1 var(--fc)}
+.car-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.08)}
+.car-prog i{display:block;height:100%;width:0;background:var(--or);transition:width .5s var(--e)}
+@media (max-width:900px){.car-barra{grid-column:1}}
+
+/* topo em «ilha» flutuante (9/12): cápsula de vidro, pílula laranja na secção atual, linha de progresso */
+#topo{inset:14px 0 auto;padding:0 var(--pad);background:none!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:none}
+#topo .topo-in{pointer-events:auto;position:relative;max-width:1180px;padding:8px 8px 8px 18px;border-radius:60px;gap:18px;
+  background:rgba(18,18,17,.55);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 10px 40px rgba(0,0,0,.25);transition:max-width .5s var(--e),background .4s,padding .4s,box-shadow .4s;overflow:hidden}
+#topo.cheio .topo-in{max-width:980px;background:rgba(14,14,13,.82);box-shadow:0 14px 44px rgba(0,0,0,.45)}
+#topo .marca img{transition:transform .6s var(--e)}
+#topo.cheio .marca img{transform:rotate(-360deg) scale(.9)}
+.topo-links{position:relative;gap:4px;padding:4px;border-radius:40px;background:rgba(255,255,255,.04)}
+.topo-links a{position:relative;z-index:1;padding:10px 14px;border-radius:40px;transition:color .3s}
+.topo-links a.atual{color:#fff}
+.topo-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:40px;background:linear-gradient(180deg,rgba(252,114,0,.35),rgba(252,114,0,.18));box-shadow:inset 0 0 0 1px rgba(252,114,0,.5);opacity:0;transition:left .45s var(--e),width .45s var(--e),opacity .3s}
+.topo-prog{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--or),#ffb36b);transform-origin:0 50%;transform:scaleX(0);opacity:.9}
+.topo-tel{padding:0 4px}
+@media (max-width:900px){#topo{inset:10px 0 auto;padding:0 10px}#topo .topo-in{padding:6px 6px 6px 14px}}
+
+/* hero v2 (9/12): vídeo a toda a largura, escurecido à esquerda e em baixo; acaba uniforme */
+@media (min-width:901px){
+  .hero-video{inset:0}
+  .hero-video video{object-position:65% 50%}
+  .hero-video::after{background:
+    linear-gradient(90deg,rgba(16,16,16,.92) 0,rgba(16,16,16,.78) 28%,rgba(16,16,16,.25) 58%,rgba(16,16,16,.1) 100%),
+    linear-gradient(0deg,rgba(16,16,16,.75) 0,rgba(16,16,16,0) 38%),
+    linear-gradient(180deg,rgba(16,16,16,.55) 0,rgba(16,16,16,0) 22%)}
+  .hero{min-height:100svh}
+}

@@ -43,7 +43,7 @@ const car=$('#car'),cs=$$('.car-c',car),pontos=$('.car-pontos',car),N=cs.length;
 cs.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',`Cartão ${i+1}`);b.addEventListener('click',()=>vai(i));pontos.appendChild(b)});
 function vai(i){at=(i+N)%N;const w=cs[0].offsetWidth;
   cs.forEach((c,j)=>{let d=j-at;if(d>N/2)d-=N;if(d<-N/2)d+=N;const ad=Math.abs(d);
-    c.style.transform=`translateX(${d*w*.78}px) scale(${ad?1-Math.min(ad,3)*.13:1})`;
+    c.style.transform=`translateX(${d*w*.6}px) scale(${ad?1-Math.min(ad,3)*.13:1})`;
     c.style.opacity=ad>2?0:ad?(ad>1?.35:.6):1;c.style.zIndex=10-ad;c.classList.toggle('ativo',!ad);
     const v=$('video',c);if(v){if(!ad){v.preload='auto';v.play().catch(()=>{})}else v.pause()}});
   $$('button',pontos).forEach((b,j)=>b.setAttribute('aria-selected',j===at));

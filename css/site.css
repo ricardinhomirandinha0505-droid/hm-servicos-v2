@@ -318,3 +318,24 @@ main>section{overflow-x:clip}
 .car-pista{overflow:hidden;inset:-20px -40px!important}
 .car-c{top:65px!important}
 .fitas.fundo{bottom:-22px!important}@media (max-width:900px){.fitas.fundo{bottom:-14px!important}}
+
+/* telefone: ícone que toca em vez do número solto (10/12) */
+.tel-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(252,114,0,.14);border:1px solid rgba(252,114,0,.55);flex:none;position:relative}
+.tel-ic svg{width:18px;height:18px;fill:var(--or);animation:tel-toca 4s ease-in-out infinite;transform-origin:50% 50%}
+.tel-ic::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--or);animation:tel-onda 4s ease-out infinite;opacity:0}
+@keyframes tel-toca{0%,70%,100%{transform:rotate(0)}72%,76%,80%,84%{transform:rotate(-16deg)}74%,78%,82%,86%{transform:rotate(16deg)}88%{transform:rotate(0)}}
+@keyframes tel-onda{0%,70%{opacity:0;transform:scale(1)}72%{opacity:.9}100%{opacity:0;transform:scale(1.7)}}
+#topo .topo-tel{position:relative;display:flex;align-items:center;padding:0;margin:0 4px;font-size:0;background:none;border:0}
+#topo .topo-tel .tel-ic{width:42px;height:42px}
+#topo .topo-tel:hover .tel-ic{background:var(--or)}#topo .topo-tel:hover .tel-ic svg{fill:#101010}
+.topo-tel-n{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:700 14px/1 var(--fb,inherit);color:#f3f1ec;background:rgba(16,16,16,.92);border:1px solid rgba(252,114,0,.5);padding:8px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s}
+#topo .topo-tel:hover .topo-tel-n,#topo .topo-tel:focus-visible .topo-tel-n{opacity:1;transform:translate(-50%,0);font-size:14px}
+.btn-ligar{display:inline-flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;border:1px solid rgba(243,241,236,.25);background:rgba(243,241,236,.05);color:#f3f1ec;text-decoration:none;transition:.25s}
+.btn-ligar .tel-ic{width:44px;height:44px}
+.btn-ligar:hover{border-color:var(--or);background:rgba(252,114,0,.1)}
+.btn-ligar:hover .tel-ic{background:var(--or)}.btn-ligar:hover .tel-ic svg{fill:#101010}
+.lig-t{display:flex;flex-direction:column;line-height:1.1}
+.lig-t b{font:800 18px/1 var(--fc);text-transform:uppercase;letter-spacing:.02em}
+.lig-t small{font-size:13px;color:#a9a9a2;margin-top:4px}
+.claro .btn-ligar{color:var(--ink);border-color:rgba(16,16,16,.2)}.claro .lig-t small{color:#6b6b65}
+@media (prefers-reduced-motion:reduce){.tel-ic svg,.tel-ic::after{animation:none}}

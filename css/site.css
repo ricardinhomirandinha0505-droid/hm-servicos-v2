@@ -348,3 +348,26 @@ main>section.claro+section.escuro::before{top:-1px!important;height:190px!import
 main>section.claro:has(+section.escuro){padding-bottom:clamp(90px,9vw,130px)!important}
 main>section.claro+section.escuro{padding-top:clamp(170px,16vw,230px)}
 main>section.claro+section.escuro>.fitas.topo{top:-60px}
+/* ===== telemóvel (11/12): teste em iPhone 390 px ===== */
+@media (max-width:900px){
+  /* topo: marca numa linha, tudo arrumado */
+  #topo .marca{font-size:16px;gap:8px;white-space:nowrap}
+  #topo .marca img{width:34px;height:34px}
+  #topo .topo-in{gap:8px}
+  #topo .topo-tel .tel-ic{width:38px;height:38px}
+  #topo .btn-wa.pequeno{padding:10px 16px!important;font-size:14px}
+  /* espaços: menos vazio entre secções */
+  section{padding-top:64px;padding-bottom:64px}
+  main>section{padding-bottom:90px!important}
+  main>section.claro+section.escuro{padding-top:120px!important}
+  main>section.claro+section.escuro::before{height:120px!important}
+  main>section.escuro+section.claro::before{top:-100px!important;height:101px!important}
+  .hero,.sv-hero{--fade:80px;padding-bottom:84px!important}
+  .hero{min-height:auto!important}
+  .car{height:calc(240px*16/9 + 70px)!important}
+  .car-c{top:40px!important}
+  /* rodapé: a barra fixa não tapa o fim; links com área para o dedo */
+  .rodape{padding-bottom:110px!important}
+  .rodape li a,.rodape p>a:not(.btn):not(.rod-tel){display:inline-block;padding:6px 0}
+  .voltar{display:inline-block;padding:10px 0}
+}

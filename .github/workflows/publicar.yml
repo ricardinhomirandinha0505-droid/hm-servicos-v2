@@ -20,7 +20,7 @@ jobs:
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       SITE_URL: https://ricardinhomirandinha0505-droid.github.io
-      BASE: /hm-servicos/
+      BASE: /hm-servicos-v2/
       NOINDEX: '1'
     steps:
       - uses: actions/checkout@v4

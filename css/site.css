@@ -371,3 +371,13 @@ main>section.claro+section.escuro>.fitas.topo{top:-60px}
   .rodape li a,.rodape p>a:not(.btn):not(.rod-tel){display:inline-block;padding:6px 0}
   .voltar{display:inline-block;padding:10px 0}
 }
+/* ===== telemóvel (10/12, S23 Ultra): hero de ponta a ponta e carrossel sem máscara ===== */
+@media (max-width:900px){
+  /* o vídeo do hero ocupa a largura toda, sem barras de lado */
+  .hero-video{width:100vw!important;margin-left:calc(50% - 50vw)!important;left:auto!important;right:auto!important}
+  /* a mask-image com o reel a tocar faz o Chrome do Android cortar o desenho: esbatimento com camadas por cima */
+  .car{-webkit-mask-image:none!important;mask-image:none!important}
+  .car::before,.car::after{content:'';position:absolute;top:0;bottom:0;width:10%;z-index:30;pointer-events:none}
+  .car::before{left:0;background:linear-gradient(90deg,var(--ink),rgba(16,16,16,0))}
+  .car::after{right:0;background:linear-gradient(-90deg,var(--ink),rgba(16,16,16,0))}
+}

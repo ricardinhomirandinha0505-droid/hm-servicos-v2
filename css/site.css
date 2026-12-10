@@ -339,3 +339,12 @@ main>section{overflow-x:clip}
 .lig-t small{font-size:13px;color:#a9a9a2;margin-top:4px}
 .claro .btn-ligar{color:var(--ink);border-color:rgba(16,16,16,.2)}.claro .lig-t small{color:#6b6b65}
 @media (prefers-reduced-motion:reduce){.tel-ic svg,.tel-ic::after{animation:none}}
+/* fades entre secções mais baixos: começam mais perto da fita (10/12) */
+main>section.escuro+section.claro::before,main>section.claro+section.escuro::before{top:-150px!important;height:151px!important}
+main>section:has(+section.claro).escuro,main>section:has(+section.escuro).claro{padding-bottom:clamp(150px,14vw,200px)!important}
+
+/* claro → escuro: o fade é branco e dissolve-se por cima do escuro (10/12) */
+main>section.claro+section.escuro::before{top:-1px!important;height:190px!important;background-color:#f3f1ec!important;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,1) 0%,rgba(0,0,0,0.9) 14%,rgba(0,0,0,0.77) 26%,rgba(0,0,0,0.6) 38%,rgba(0,0,0,0.42) 50%,rgba(0,0,0,0.25) 62%,rgba(0,0,0,0.12) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(180deg,rgba(0,0,0,1) 0%,rgba(0,0,0,0.9) 14%,rgba(0,0,0,0.77) 26%,rgba(0,0,0,0.6) 38%,rgba(0,0,0,0.42) 50%,rgba(0,0,0,0.25) 62%,rgba(0,0,0,0.12) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0) 100%)!important}
+main>section.claro:has(+section.escuro){padding-bottom:clamp(90px,9vw,130px)!important}
+main>section.claro+section.escuro{padding-top:clamp(170px,16vw,230px)}
+main>section.claro+section.escuro>.fitas.topo{top:-60px}

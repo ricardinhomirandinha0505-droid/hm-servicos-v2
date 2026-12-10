@@ -82,30 +82,18 @@ let pf=0;addEventListener('scroll',()=>{if(pf)return;pf=requestAnimationFrame(()
   topo.classList.toggle('cheio',scrollY>40);let at=null;for(const a of links){const s=document.getElementById(a.getAttribute('href').split('#')[1]);const r=s.getBoundingClientRect();if(r.top<innerHeight*.45&&r.bottom>innerHeight*.45)at=a}marca(at)})},{passive:true});
 addEventListener('resize',()=>marca(links.find(l=>l.classList.contains('atual'))));})();
 
-// camião da HM carregado de troncos: passa em loop na linha de cada transição (9/12, teste)
+// fita de obra: faixa a toda a largura com os serviços a correr em loop, na linha de cada transição (10/12)
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const roda=(x)=>`<g class="cam-roda" style="transform-origin:${x}px 70px"><circle class="cam-pneu" cx="${x}" cy="70" r="12" fill="#151515"/><circle cx="${x}" cy="70" r="5.5" fill="#8a8a85"/><path d="M${x-9} 70h18M${x} 61v18" stroke="#555" stroke-width="2"/></g>`;
-  const tronco=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="11" rx="5.5" fill="#6e4a2a"/><rect x="${x+6}" y="${y+3}" width="${w-20}" height="1.6" fill="#5a3b20" opacity=".8"/><ellipse cx="${x+4}" cy="${y+5.5}" rx="4" ry="5.5" fill="#d9b07a"/><circle cx="${x+4}" cy="${y+5.5}" r="1.6" fill="#a87a48"/>`;
-  const svg=`<svg viewBox="0 0 270 86" aria-hidden="true">
-    <g class="cam-po"><circle cx="8" cy="76" r="6"/><circle cx="-6" cy="72" r="8"/><circle cx="-22" cy="75" r="6"/></g>
-    <rect class="cam-ch" x="12" y="56" width="236" height="9" rx="2" fill="#1a1a1a"/>
-    <path d="M12 26v30M168 26v30" stroke="#2a2a28" stroke-width="4"/>
-    ${tronco(16,45,150)}${tronco(30,34,140)}${tronco(18,23,120)}${tronco(56,12,96)}
-    <path d="M168 54 L174 24 L186 16 L190 54Z" fill="#232321"/><path d="M182 18 L150 6" stroke="#232321" stroke-width="5" stroke-linecap="round"/>
-    <path d="M192 56V22q0-6 6-6h28q6 0 10 6l12 18v16Z" fill="#FC7200"/>
-    <path d="M226 21h4q3 0 5 3l9 13h-18Z" fill="#1d2a33" opacity=".85"/>
-    <rect x="198" y="38" width="44" height="3" fill="#101010" opacity=".35"/>
-    <text x="203" y="33" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="11" fill="#101010">HM</text>
-    <rect x="246" y="48" width="6" height="6" rx="1" fill="#ffd27a"/>
-    ${roda(44)}${roda(72)}${roda(212)}
-  </svg>`;
+  const pre=location.pathname.includes('/servicos/')?'../../':'';
+  const sv=[['limpeza-de-terrenos','Limpeza de terrenos'],['abate-de-arvores','Abate de árvores'],['poda-em-altura','Poda em altura'],['trituracao-de-cepos','Trituração de cepos'],['transporte-de-sobrantes','Transporte de sobrantes'],['residuos-verdes','Resíduos verdes']];
+  const um=sv.map(([s,n])=>`<span class="fita-i"><img src="${pre}img/icones/${s}.png" alt="" width="28" height="28">${n}</span><span class="fita-sep">✦</span>`).join('');
+  const fita=(cls,dir,dur)=>`<div class="fita ${cls}"><div class="fita-pista" style="animation-direction:${dir};animation-duration:${dur}s">${um+um+um+um}</div></div>`;
   const linhas=[];
-  document.querySelectorAll('main>section.hero, main>section.sv-hero').forEach(s=>linhas.push([s,'fundo']));
-  document.querySelectorAll('main>section').forEach(s=>{const p=s.previousElementSibling;if(p&&p.tagName==='SECTION'&&!p.matches('.hero,.sv-hero')&&p.classList.contains('claro')!==s.classList.contains('claro'))linhas.push([s,'topo'])});
-  linhas.forEach(([s,onde],i)=>{
-    const e=document.createElement('div');e.className='estrada '+onde+(s.classList.contains('claro')&&onde==='topo'||onde==='fundo'?' sobre-claro':' sobre-escuro');
-    e.innerHTML='<div class="camiao" style="animation-delay:-'+(i*5.3)+'s">'+svg+'</div>';
+  document.querySelectorAll('main>section.hero, main>section.sv-hero').forEach(s=>linhas.push([s,'fundo',true]));
+  document.querySelectorAll('main>section').forEach(s=>{const p=s.previousElementSibling;if(p&&p.tagName==='SECTION'&&!p.matches('.hero,.sv-hero')&&p.classList.contains('claro')!==s.classList.contains('claro'))linhas.push([s,'topo',false])});
+  linhas.forEach(([s,onde,dupla],i)=>{
+    const e=document.createElement('div');e.className='fitas '+onde+(dupla?' dupla':'');e.setAttribute('aria-hidden','true');
+    e.innerHTML=dupla?fita('escura a','reverse',60)+fita('laranja b','normal',48):fita(i%2?'escura a':'laranja a','normal',52);
     s.appendChild(e);
   });
 })();

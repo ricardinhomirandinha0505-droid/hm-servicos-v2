@@ -310,3 +310,8 @@ canvas.mato{position:absolute!important;left:0;right:0;bottom:-1px;width:100%;he
 .sobre-escuro .cam-pneu{stroke:#6d6d68;stroke-width:1.6}
 .sobre-escuro .cam-ch{fill:#3a3a37}
 .sobre-escuro .camiao svg{filter:drop-shadow(0 0 10px rgba(252,114,0,.18))}
+#topo .btn-wa{border-radius:999px!important;padding-left:20px;padding-right:22px}
+/* carrossel: espaço em cima e em baixo para o cartão ativo e o brilho não serem cortados (10/12) */
+.car{height:calc(clamp(240px,22vw,300px)*16/9 + 90px)!important;overflow:visible!important}
+.car-pista{overflow:hidden;inset:-20px -40px!important}
+.car-c{top:65px!important}
